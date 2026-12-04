@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOAD · Projeto Seldon</title>
+<script>try{const t=localStorage.getItem('toad-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE apresentação técnica do projeto: direta, sem frases de efeito
+   IDEA o caderno do experimento num bosque de cogumelos: cada seção numerada é uma parte do trabalho
+   PICTURE cogumelos vermelhos de pintas brancas em volta do celular com a Comparação A × B
+   COLOUR amarelo-gema e vermelho-chapéu; azul do app só para o cenário B; noite em marrom-terra
+   TYPE Fredoka (títulos) + Inter (texto, a mesma do app) + JetBrains Mono (código)
+   LAYOUT faixa amarela com título, números e cena; equipe logo abaixo; seções numeradas em colunas; no celular, empilha */
+:root{color-scheme:light dark;--bg:light-dark(#fff7df,#16110c);--sun:light-dark(#ffc93c,#2a2013);--panel:light-dark(#ffffff,#211912);--ink:light-dark(#2b1a12,#f8ecd5);--mut:light-dark(#6e5444,#c9b597);--red:light-dark(#d62828,#ff6b5b);--band:light-dark(#d62828,#4a1612);--bandd:light-dark(#a61b1b,#2f0d0a);--line:light-dark(#efdcab,#3a2c1f);--blue:light-dark(#2563eb,#7ea6ff);--gray:light-dark(#9a8878,#a99a8a);--ok:light-dark(#15803d,#5bd38a);--warn:light-dark(#b45309,#f3b04a);--code:light-dark(#2b1a12,#0f0b08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .2s,color .2s}
+h1,h2,h3{font-family:Fredoka,Inter,sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.8vw,42px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mut);max-width:70ch;margin-top:10px}
+.sec{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.sec .k{font:700 18px Fredoka,sans-serif;color:var(--red)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.alt{background:var(--panel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="cap" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#ff5b4f"/><stop offset=".6" stop-color="#d62828"/><stop offset="1" stop-color="#9e1717"/></radialGradient>
+    <linearGradient id="stem" x1="0" x2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#f3e6cc"/><stop offset="1" stop-color="#dcc8a4"/></linearGradient>
+    <symbol id="shroom" viewBox="0 0 120 140">
+      <ellipse cx="60" cy="134" rx="34" ry="5" fill="#000" opacity=".16"/>
+      <path d="M44 72 C42 96 40 116 38 130 Q60 138 82 130 C80 116 78 96 76 72 Z" fill="url(#stem)"/>
+      <path d="M40 92 Q60 102 80 92 L82 98 Q60 108 38 98 Z" fill="#efe0c0"/>
+      <path d="M36 126 Q60 120 84 126 Q86 134 82 136 Q60 142 38 136 Q34 134 36 126Z" fill="#e9d9b6"/>
+      <path d="M6 70 C8 30 34 8 60 8 C86 8 112 30 114 70 Q60 84 6 70 Z" fill="url(#cap)"/>
+      <path d="M8 70 Q60 84 112 70 Q110 78 60 86 Q10 78 8 70Z" fill="#f1dcc0"/>
+      <path d="M20 74 L22 80 M32 77 L33 83 M46 79 L46 85 M60 79 L60 86 M74 79 L74 85 M88 77 L87 83 M100 74 L98 80" stroke="#cdb48c" stroke-width="1.6" stroke-linecap="round"/>
+      <g fill="#fffdf6"><ellipse cx="38" cy="30" rx="10" ry="8"/><ellipse cx="68" cy="22" rx="8" ry="6"/><ellipse cx="90" cy="42" rx="9" ry="8"/><ellipse cx="22" cy="54" rx="7" ry="6"/><ellipse cx="56" cy="50" rx="11" ry="9"/><ellipse cx="98" cy="62" rx="5" ry="4"/></g>
+      <path d="M22 40 C26 24 40 14 54 12" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:8px;font:700 24px Fredoka,sans-serif;text-decoration:none}
+.logo svg{width:30px;height:34px}
+.links{display:flex;gap:2px 16px;flex-wrap:wrap;margin-left:auto;font-weight:600;font-size:14.5px}
+.links a{text-decoration:none;padding:9px 2px;border-bottom:2px solid transparent}
+.links a:hover,.links a:focus-visible{border-color:var(--red);outline:none}
+.tema{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.tema:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:860px){.links{order:3;margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.tema{margin-left:auto}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#topo"><svg aria-hidden="true"><use href="#shroom"/></svg>TOAD</a>
+  <div class="links">
+    <a href="#equipe">Equipe</a><a href="#experimento">Experimento</a><a href="#regras">Regras</a><a href="#resultados">Resultados</a><a href="#referencias">Referências</a><a href="#arquitetura">Arquitetura</a><a href="#codigo">Código</a><a href="#app">Protótipo e app</a><a href="#limitacoes">Limitações</a>
+  </div>
+  <button class="tema" id="tema" type="button" aria-label="Alternar modo noturno" title="Modo claro / noturno">☾</button>
+</div></nav>
+
+<style>
+.hero{background:var(--sun)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(64px,10vw,124px);font-weight:700;color:var(--red);letter-spacing:-.02em}
+.hero .q{font:600 clamp(21px,2.4vw,28px)/1.25 Fredoka,sans-serif;margin-top:8px;max-width:28ch}
+.hero .lede{color:var(--ink);opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:10px 12px}
+.stat b{display:block;font:700 clamp(24px,2.6vw,32px)/1.1 Fredoka,sans-serif;color:var(--red)}
+.stat span{font-size:13px;line-height:1.35;display:block;margin-top:2px}
+.scene{position:relative;aspect-ratio:1/0.82}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:500px;width:100%;margin:0 auto}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero band" id="topo"><div class="wrap">
+  <div>
+    <h1>TOAD</h1>
+    <p class="q">Consumo de energia de uma animação Android a 60 fps e a 30 fps</p>
+    <p class="lede">Projeto Seldon · Trilha C, Eficiência Energética. App em Kotlin e Jetpack Compose que mede a energia de cada execução, valida a medição com sete regras de qualidade e compara os dois cenários pela métrica de sucesso.</p>
+    <div class="stats">
+      <div class="stat"><b class="num">15,95%</b><span>economia do B na execução simulada base</span></div>
+      <div class="stat"><b>106</b><span>testes unitários no CI</span></div>
+      <div class="stat"><b>7</b><span>regras de qualidade (R1–R7)</span></div>
+      <div class="stat"><b>10</b><span>situações simuladas (S1–S10)</span></div>
+    </div>
+  </div>
+  <div class="scene" aria-label="Cogumelos em volta de um celular com a tela de Comparação A × B">
+    <svg viewBox="0 0 520 426" preserveAspectRatio="xMidYMid meet">
+      <ellipse cx="260" cy="400" rx="250" ry="22" fill="#000" opacity=".08"/>
+      <path d="M0 410 Q130 360 260 380 T520 400 V426 H0Z" fill="#7cb342" opacity=".55"/>
+      <use href="#shroom" x="10" y="200" width="160" height="186"/>
+      <use href="#shroom" x="150" y="300" width="80" height="94"/>
+      <g transform="translate(205 20)">
+        <rect x="0" y="0" width="190" height="370" rx="28" fill="#1f1612"/>
+        <rect x="9" y="9" width="172" height="352" rx="21" fill="#f5f7fa"/>
+        <rect x="70" y="16" width="50" height="6" rx="3" fill="#1f1612"/>
+        <text x="22" y="56" font-family="Inter" font-weight="700" font-size="16" fill="#1e293b">Comparação A × B</text>
+        <rect x="20" y="70" width="150" height="74" rx="12" fill="#dbeafe"/>
+        <text x="32" y="98" font-family="Inter" font-weight="700" font-size="15" fill="#2563eb">B gasta 15,95%</text>
+        <text x="32" y="118" font-family="Inter" font-weight="700" font-size="15" fill="#2563eb">menos energia</text>
+        <text x="32" y="135" font-family="Inter" font-size="9.5" fill="#2563eb">(102,29 − 85,98) ÷ 102,29</text>
+        <text x="22" y="170" font-family="Inter" font-size="10" fill="#64748b">A · 60 fps</text>
+        <rect x="22" y="176" width="146" height="10" rx="5" fill="#94a3b8"/>
+        <text x="22" y="204" font-family="Inter" font-size="10" fill="#64748b">B · 30 fps</text>
+        <rect x="22" y="210" width="123" height="10" rx="5" fill="#2563eb"/>
+        <rect x="20" y="236" width="150" height="46" rx="12" fill="#dcfce7"/>
+        <text x="32" y="264" font-family="Inter" font-weight="700" font-size="14" fill="#15803d">✓ Compensa</text>
+        <rect x="20" y="306" width="150" height="34" rx="10" fill="#2563eb"/>
+        <text x="95" y="327" text-anchor="middle" font-family="Inter" font-weight="600" font-size="11" fill="#fff">Novo teste</text>
+      </g>
+      <use href="#shroom" x="370" y="168" width="150" height="176"/>
+      <use href="#shroom" x="400" y="318" width="64" height="76"/>
+      <use href="#shroom" x="380" y="40" width="40" height="47" opacity=".9"/>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.team{background:var(--band);color:#fff}
+.team h2,.team .k{color:#fff}
+.team .lede{color:#ffe3dc}
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
+.mem{background:var(--panel);color:var(--ink);border-radius:20px;padding:18px 18px 20px;position:relative;box-shadow:0 4px 0 var(--bandd)}
+.mem .role{display:inline-block;font-size:13px;font-weight:700;color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent);border-radius:999px;padding:3px 10px;margin:8px 0 10px}
+.mem h3{font-size:21px;padding-right:38px}
+.mem ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45;color:var(--mut)}.mem li{margin:3px 0}
+.mem a{font-size:13px;color:var(--mut);display:inline-block;margin-top:10px;text-decoration:none;border-bottom:1px dashed var(--line)}
+.mem .dot{position:absolute;top:14px;right:14px;width:34px;height:40px}
+@media(max-width:1120px){.crew{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+</style>
+<section class="team band" id="equipe"><div class="wrap">
+  <div class="sec"><span class="k">01</span><h2>Equipe e responsabilidades</h2></div>
+  <p class="lede">Função de cada integrante e o que entregou nas três etapas. Evidências (PRs e issues) na seção Contribuições do README.</p>
+  <div class="crew" id="crew"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:26px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px}
+.alt .card{background:var(--bg)}
+.card h3{margin-bottom:10px}
+.card ul{margin:0;padding-left:20px}.card li{margin:5px 0}
+.goal{background:var(--sun);border:2px solid var(--ink);border-radius:20px;padding:22px}
+.goal .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 14px}
+.goal .row b{display:block;font:700 28px Fredoka,sans-serif;color:var(--red)}
+.goal .row span{font-size:14px}
+.dados{margin-top:26px;overflow-x:auto}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="experimento"><div class="wrap">
+  <div class="sec"><span class="k">02</span><h2>Pergunta, experimento e métrica</h2></div>
+  <p class="lede"><b>Pergunta da trilha:</b> como comparar o consumo de energia entre dois cenários de uso de um app Android? O TOAD compara a mesma animação contínua em Compose rodando a duas taxas de quadros.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Desenho do experimento</h3>
+      <ul>
+        <li><b>Cenário A</b> (linha de base): animação a <b>60 fps</b>. <b>Cenário B</b> (otimizado): a mesma animação a <b>30 fps</b>.</li>
+        <li>Só a taxa de quadros muda; tela, conteúdo, brilho e rede são os mesmos.</li>
+        <li>Execução de <b>5 min</b>: 30 s de aquecimento, fora da conta, e 270 s de coleta, com uma leitura por segundo.</li>
+        <li>Energia: <code>P = |I| × V</code> em cada leitura, integrada pela regra do trapézio, em mWh.</li>
+        <li>Protocolo: aparelho físico, fora do carregador, modo avião, brilho fixo, ordem alternada A B B A A B B A A B.</li>
+      </ul>
+    </div>
+    <div class="goal">
+      <h3>Métrica de sucesso</h3>
+      <div class="row">
+        <div><b>≥ 15%</b><span>menos energia (mWh) no B que no A</span></div>
+        <div><b>≤ 5%</b><span>de quadros lentos em cada cenário</span></div>
+        <div><b>± 10%</b><span>fps real em relação ao alvo (senão, descarta)</span></div>
+      </div>
+      <p>Média de 5 execuções por cenário no mesmo aparelho. Atingidas as duas metas, o resultado é “compensa”; senão, “não compensa” para aquele aparelho.</p>
+    </div>
+  </div>
+  <div class="dados">
+    <table class="stack">
+      <thead><tr><th>Dado</th><th>Fonte no Android</th><th>Unidade</th><th>Frequência</th><th>Uso</th></tr></thead>
+      <tbody id="dados"></tbody>
+    </table>
+  </div>
+</div></section>
+
+<style>
+.sits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.sit{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:13px 15px;display:flex;flex-direction:column;gap:6px}
+.sit b{font:700 18px Fredoka,sans-serif}
+.sit p{font-size:14px;color:var(--mut);flex:1}
+.chip{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.c-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.c-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.c-bad{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}
+.tw{margin-top:26px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.alt table{background:var(--bg)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+tr:last-child td{border-bottom:0}
+th{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;background:var(--sun)}
+td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
+@media(max-width:1000px){.sits{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:640px){th,td{padding:8px 6px;font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 10px;display:flex;gap:10px}.stack td::before{content:attr(data-l);font:600 13px Inter,sans-serif;color:var(--mut);flex:0 0 6.5em}}
+</style>
+<section class="band alt" id="regras"><div class="wrap">
+  <div class="sec"><span class="k">03</span><h2>Regras de qualidade e situações de teste</h2></div>
+  <p class="lede">O <code>RunValidator</code> aplica as sete regras a cada execução: seis descartam, uma marca como suspeita. As dez situações simuladas mudam uma condição por vez; o teste de aceitação <code>SimulatedSituationsAcceptanceTest</code> confere o resultado esperado de todas em cada PR.</p>
+  <div class="tw">
+    <table class="stack">
+      <thead><tr><th>Regra</th><th>Critério</th><th>Dado</th><th>Se falhar</th></tr></thead>
+      <tbody id="rules"></tbody>
+    </table>
+  </div>
+  <div class="sits" id="sits"></div>
+</div></section>
+
+<style>
+.res-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:end;margin-top:22px}
+.verdict{font:700 clamp(60px,9vw,108px)/.9 Fredoka,sans-serif;color:var(--red)}
+.verdict small{display:block;font:600 18px/1.35 Inter,sans-serif;color:var(--ink);margin-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:13px 15px}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi b{display:block;font:700 28px Fredoka,sans-serif}
+.kpi i{font-style:normal;font-size:13.5px;color:var(--ok);font-weight:600}
+.charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.chart{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px}
+.chart h3{font-size:18px}
+.chart .sub{font-size:14px;color:var(--mut);margin-top:4px}
+.fig{position:relative;height:260px;margin-top:10px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:13px Inter,sans-serif;fill:var(--mut)}
+.bars{margin-top:12px;display:grid;gap:13px}
+.bar{display:grid;grid-template-columns:5.6em minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px}
+.bar .tr{position:relative;height:18px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:9px}
+.bar .fl{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.bar .mk{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink)}
+.mklab{font-size:13px;color:var(--mut);margin-top:12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.note{font-size:14px;color:var(--mut);margin-top:16px;max-width:90ch}
+@media(max-width:860px){.res-top,.charts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="resultados"><div class="wrap">
+  <div class="sec"><span class="k">04</span><h2>Resultado da execução simulada base</h2></div>
+  <p class="lede">S1 no cenário A e S2 no cenário B, valores de <code>docs/testes.md</code> (seção 5.1), gerados pelo simulador do <code>core</code> e passados pelas regras R1–R7. As duas execuções são válidas e atingem as duas metas.</p>
+  <div class="res-top">
+    <div class="verdict"><span class="num">15,95%</span><small>economia de energia do B<br><span class="num">(102,29 − 85,98) ÷ 102,29</span></small></div>
+    <div class="kpis">
+      <div class="kpi"><span>Energia · A, 60 fps · 370 mA</span><b class="num">102,29 mWh</b></div>
+      <div class="kpi"><span>Energia · B, 30 fps · 311 mA</span><b class="num">85,98 mWh</b></div>
+      <div class="kpi"><span>Quadros lentos · A e B</span><b class="num">1,0%</b><i>limite: 5%</i></div>
+      <div class="kpi"><span>fps real · A e B</span><b class="num">60,0 · 30,0</b><i>faixas: 54–66 e 27–33</i></div>
+    </div>
+  </div>
+  <div class="charts">
+    <div class="chart">
+      <h3>Energia acumulada na janela útil (mWh)</h3>
+      <p class="sub">Tensão de 3,7 V nos dois cenários. Faixa sombreada: aquecimento (0–30 s).</p>
+      <div class="fig" id="fig"></div>
+      <div class="legend"><span><i style="background:var(--gray)"></i>A · 60 fps · 1,37 W</span><span><i style="background:var(--blue)"></i>B · 30 fps · 1,15 W</span></div>
+    </div>
+    <div class="chart">
+      <h3>Metas</h3>
+      <p class="sub">Energia (mWh). Linha tracejada: limite para B, 85% de A = <span class="num">86,95 mWh</span>.</p>
+      <div class="bars">
+        <div class="bar"><span>A · 60 fps</span><div class="tr"><div class="fl" style="width:100%;background:var(--gray)"></div></div><b class="num">102,29</b></div>
+        <div class="bar"><span>B · 30 fps</span><div class="tr"><div class="fl" style="width:84.05%;background:var(--blue)"></div><div class="mk" style="left:85%"></div></div><b class="num">85,98</b></div>
+      </div>
+      <p class="sub" style="margin-top:18px">Quadros lentos (%), escala até 10%. Linha tracejada: limite de 5%.</p>
+      <div class="bars">
+        <div class="bar"><span>A · 60 fps</span><div class="tr"><div class="fl" style="width:10%;background:var(--gray)"></div><div class="mk" style="left:50%"></div></div><b class="num">1,0%</b></div>
+        <div class="bar"><span>B · 30 fps</span><div class="tr"><div class="fl" style="width:10%;background:var(--blue)"></div><div class="mk" style="left:50%"></div></div><b class="num">1,0%</b></div>
+      </div>
+      <p class="mklab">Contador de carga: queda de 30,7 mAh (A) e 25,8 mAh (B), dentro da tolerância da R7.</p>
+    </div>
+  </div>
+  <p class="note">Dados simulados: nenhuma medição real foi feita nesta etapa. Uma execução por cenário dá um resultado indicativo; o protocolo prevê 5 execuções de cada no mesmo aparelho físico e o teste pareado da metodologia.</p>
+</div></section>
+
+<style>
+.refs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:24px}
+.ref{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.ref h3{font-size:18px;margin-bottom:6px}
+.ref p{font-size:14.5px;color:var(--mut)}
+.ref .use{margin-top:8px;color:var(--ink);font-size:14.5px}
+@media(max-width:780px){.refs{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="referencias"><div class="wrap">
+  <div class="sec"><span class="k">05</span><h2>Referências e validação dos limites</h2></div>
+  <p class="lede">Artigos, documentação oficial e ferramentas usados para conferir os limites da metodologia. Nenhum limite precisou mudar. Lista completa em <code>docs/referencias.md</code>.</p>
+  <div class="tw">
+    <table class="stack">
+      <thead><tr><th>Limite</th><th>O que a literatura indica</th><th>Conclusão</th></tr></thead>
+      <tbody id="lims"></tbody>
+    </table>
+  </div>
+  <div class="refs" id="refs"></div>
+</div></section>
+
+<style>
+.arch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:24px;align-items:start}
+.mods{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.mod{border-radius:18px;padding:18px;border:2px solid var(--line);background:var(--panel)}
+.mod b{font:700 20px Fredoka,sans-serif}
+.mod ul{margin:8px 0 0;padding-left:18px;font-size:14.5px;color:var(--mut)}
+.arrow{font:600 14px Inter,sans-serif;color:var(--red);text-align:center}
+.arrow span{display:block;font-size:26px;line-height:1}
+.adr{display:grid;gap:12px}
+.adr .card h3{font-size:18px}
+.adr .card p{font-size:14.5px;color:var(--mut)}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center;font-size:14px}
+.pipe span{background:var(--sun);border-radius:999px;padding:5px 12px;font-weight:600}
+.pipe i{font-style:normal;color:var(--red);font-weight:700}
+@media(max-width:900px){.arch{grid-template-columns:1fr}}
+@media(max-width:560px){.mods{grid-template-columns:1fr}.arrow span{transform:rotate(90deg)}}
+</style>
+<section class="band" id="arquitetura"><div class="wrap">
+  <div class="sec"><span class="k">06</span><h2>Arquitetura</h2></div>
+  <p class="lede">Dois módulos Gradle com dependência num sentido só. As regras ficam em Kotlin puro e são testadas no CI sem emulador.</p>
+  <div class="arch">
+    <div>
+      <div class="mods">
+        <div class="mod"><b><code>:app</code></b><ul><li>Jetpack Compose, Material 3</li><li>Telas, navegação e estado</li><li>Gráficos em Canvas</li><li>Exportação PDF (<code>PdfDocument</code>) e CSV (<code>FileProvider</code>)</li><li>Coletores reais (<code>BatteryManager</code>, JankStats): planejados</li></ul></div>
+        <div class="arrow"><span>→</span>depende de</div>
+        <div class="mod"><b><code>:core</code></b><ul><li>Kotlin puro, sem Android</li><li><code>EnergyCalculator</code></li><li><code>QualityRule</code> R1–R7 e <code>RunValidator</code></li><li>Simulador S1–S10</li><li>Contratos: <code>MetricSample</code>, <code>RunResult</code>…</li></ul></div>
+      </div>
+      <div class="pipe"><span>MetricSample</span><i>→</i><span>RunValidator (R1–R7)</span><i>→</i><span>EnergyCalculator</span><i>→</i><span>RunResult</span><i>→</i><span>Comparação A × B</span></div>
+    </div>
+    <div class="adr">
+      <div class="card"><h3>ADR-001 · Módulo <code>core</code> em Kotlin puro</h3><p>As contas são o que mais precisa de teste, e o CI não tem celular. Separar o <code>core</code> permite testar energia, regras e simulador com JUnit puro.</p></div>
+      <div class="card"><h3>ADR-002 · Amostra genérica e Room com CSV</h3><p>Toda medição vira um <code>MetricSample</code> (métrica, instante, valor), o que permite somar dados novos sem mudar o esquema. Armazenamento planejado em Room, com exportação CSV.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;margin-top:24px}
+.cb{background:var(--code);color:#f8ecd5;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cb header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:color-mix(in srgb,#000 25%,var(--code))}
+.cb header b{font:600 14px Inter,sans-serif;color:#ffc93c}
+.cb button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #6e5444;background:transparent;color:#f8ecd5;font:600 13px Inter,sans-serif;cursor:pointer}
+.cb button:focus-visible{outline:2px solid #ffc93c}
+.cb pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;flex:1}
+.cb p{padding:0 14px 14px;font-size:13.5px;color:#cdb898}
+.cb p code{color:#f8ecd5}
+.k1{color:#ff8a7a}.k2{color:#ffc93c}.k3{color:#9ccc65}.k4{color:#8a7666}
+
+</style>
+<section class="band alt" id="codigo"><div class="wrap">
+  <div class="sec"><span class="k">07</span><h2>Destaques do código</h2></div>
+  <p class="lede">Trechos do repositório, como estão na <code>develop</code>.</p>
+  <div class="codes">
+    <div class="cb"><header><b>core · EnergyCalculator.kt</b><button type="button" data-copy="c1">Copiar</button></header>
+<pre id="c1"><span class="k1">fun</span> <span class="k2">powerWatts</span>(sample: BatterySample): Double =
+    abs(sample.currentMicroAmps).toDouble() *
+        sample.voltageMillivolts * WATTS_PER_MICROAMP_MILLIVOLT
+
+<span class="k1">fun</span> <span class="k2">energyJoules</span>(samples: List&lt;BatterySample&gt;): Double {
+    <span class="k1">if</span> (samples.size &lt; <span class="k3">2</span>) <span class="k1">return</span> <span class="k3">0.0</span>
+    <span class="k1">return</span> samples
+        .sortedBy { it.timestampMillis }
+        .zipWithNext { previous, next -&gt;
+            <span class="k1">val</span> seconds = (next.timestampMillis - previous.timestampMillis) / <span class="k3">1000.0</span>
+            (powerWatts(previous) + powerWatts(next)) / <span class="k3">2</span> * seconds
+        }
+        .sum()
+}</pre>
+<p>Regra do trapézio sobre P = |I| × V. O módulo da corrente cobre fabricantes que reportam a descarga com sinal negativo ou positivo.</p></div>
+    <div class="cb"><header><b>core · FrameRateRule.kt (R5)</b><button type="button" data-copy="c2">Copiar</button></header>
+<pre id="c2"><span class="k1">override fun</span> <span class="k2">check</span>(run: RunMetadata, samples: List&lt;MetricSample&gt;,
+                   context: List&lt;ContextSnapshot&gt;): QualityRule.Check {
+    <span class="k1">val</span> target = run.scenario.targetFps
+    <span class="k1">val</span> tolerance = target * TOLERANCE_PERCENT / <span class="k3">100.0</span>
+    <span class="k1">val</span> min = target - tolerance
+    <span class="k1">val</span> max = target + tolerance
+    <span class="k1">val</span> fps = AnalysisWindow.filter(samples)
+        .of(Metric.REAL_FPS).map { it.value }
+    <span class="k1">if</span> (fps.isEmpty()) <span class="k1">return</span> QualityRule.Check(passed = <span class="k1">false</span>,
+        reason = <span class="k3">"sem leituras de fps real nos 270 s analisados"</span>)
+    <span class="k1">val</span> average = fps.average()
+    <span class="k1">return if</span> (average <span class="k1">in</span> min..max) QualityRule.Check(passed = <span class="k1">true</span>, reason = <span class="k1">null</span>)
+    <span class="k1">else</span> QualityRule.Check(passed = <span class="k1">false</span>,
+        reason = <span class="k3">"fps real de ${average.oneDecimal()}, fora da faixa de ${min.toInt()}–${max.toInt()}"</span>)
+}</pre>
+<p>Cada regra implementa <code>QualityRule</code> e devolve o motivo da falha, que o app mostra na tela de Resultado.</p></div>
+    <div class="cb"><header><b>.github/workflows/ci.yml</b><button type="button" data-copy="c3">Copiar</button></header>
+<pre id="c3"><span class="k2">on</span>:
+  <span class="k2">pull_request</span>:
+    <span class="k2">branches</span>: [develop, main]
+  <span class="k2">push</span>:
+    <span class="k2">branches</span>: [develop]
+<span class="k4"># ...</span>
+      - <span class="k2">name</span>: Gate 1 · Build (APK de debug)
+        <span class="k2">run</span>: ./gradlew assembleDebug --stacktrace
+
+      - <span class="k2">name</span>: Gate 2 · Testes unitários (app e core)
+        <span class="k2">run</span>: ./gradlew testDebugUnitTest :core:test --stacktrace
+
+      - <span class="k2">name</span>: Gate 3 · Publicar APK
+        <span class="k2">uses</span>: actions/upload-artifact@v4
+        <span class="k2">with</span>:
+          <span class="k2">name</span>: app-debug-apk
+          <span class="k2">path</span>: app/build/outputs/apk/debug/*.apk</pre>
+<p>Três gates em todo PR para <code>develop</code> e <code>main</code>: build, testes do app e do core, e APK e relatórios publicados como artefatos.</p></div>
+  </div>
+</div></section>
+
+<style>
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:24px;align-items:start}
+.ph{margin:0}
+.ph img{width:100%;height:auto;display:block;border-radius:26px;border:8px solid #1f1612;background:#1f1612;box-shadow:0 10px 0 color-mix(in srgb,var(--red) 35%,transparent)}
+.ph figcaption{margin-top:14px}
+.ph figcaption b{font:600 18px Fredoka,sans-serif;display:block}
+.ph figcaption span{font-size:14px;color:var(--mut)}
+.proto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.proto .card p{font-size:14.5px;color:var(--mut)}
+.links2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);text-decoration:none;font-weight:600;font-size:14px;background:var(--sun)}
+.lk:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:900px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.proto{grid-template-columns:1fr}}
+</style>
+<section class="band" id="app"><div class="wrap">
+  <div class="sec"><span class="k">08</span><h2>Protótipo e app</h2></div>
+  <p class="lede">Wireframes no Figma, com o fluxo completo navegável em modo claro e noturno, e as telas implementadas em Compose sobre o simulador. Prints exportados do protótipo.</p>
+  <div class="phones">
+    <figure class="ph"><img src="img/execucao.jpg" alt="Tela de Execução do cenário A durante a coleta" loading="lazy" width="540" height="1272"><figcaption><b>Execução</b><span>Cronômetro de 5 min com a fase, fita de quadros, corrente, tensão, potência, fps real, quadros lentos e amostras úteis.</span></figcaption></figure>
+    <figure class="ph"><img src="img/resultado.jpg" alt="Tela de Resultado do cenário A, válida, com 102,29 mWh" loading="lazy" width="540" height="1272"><figcaption><b>Resultado</b><span>Status da execução (válida, suspeita ou descartada) com a regra que falhou, energia nos 270 s e contador de carga.</span></figcaption></figure>
+    <figure class="ph"><img src="img/comparacao.jpg" alt="Tela de Comparação A × B, B gasta 15,95% menos energia" loading="lazy" width="540" height="1200"><figcaption><b>Comparação A × B</b><span>Economia com a fórmula, tabela A × B, decisão pelas duas metas e barras de energia.</span></figcaption></figure>
+    <figure class="ph"><img src="img/graficos.jpg" alt="Tela de Gráficos, aba Monitoramento, com os botões de exportar" loading="lazy" width="540" height="1335"><figcaption><b>Gráficos</b><span>Potência, fps e energia acumulada ao vivo; aba de comparação; exportação em PDF e CSV.</span></figcaption></figure>
+  </div>
+  <div class="proto">
+    <div class="card"><h3>Preparação</h3><p>Checklist do protocolo, conferência manual e escolha da situação simulada (S1–S10) de cada cenário. Os botões de iniciar só liberam com tudo conferido.</p></div>
+    <div class="card"><h3>Exportação</h3><p>Relatório da sessão em PDF (A4, execuções, comparação e gráficos) e um CSV por execução, segundo a segundo, com <code>;</code> e vírgula decimal. Compartilhamento pela janela do Android.</p></div>
+    <div class="card"><h3>Protótipo no Figma</h3><p>Fluxo completo com todos os estados: preparação pronta e pendente, aquecimento e coleta, resultados válido, suspeito e descartado.</p>
+      <div class="links2"><a class="lk" href="https://www.figma.com/proto/3zuMlTpCLqA0XFIA5mPj0n/?node-id=68-667&amp;starting-point-node-id=68%3A667">Fluxo claro</a><a class="lk" href="https://www.figma.com/proto/3zuMlTpCLqA0XFIA5mPj0n/?node-id=68-1267&amp;starting-point-node-id=68%3A1267">Fluxo noturno</a></div></div>
+  </div>
+</div></section>
+
+<style>
+.lims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.lim{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.lim h3{font-size:18px;margin-bottom:6px}
+.lim p{font-size:14.5px;color:var(--mut)}
+@media(max-width:780px){.lims{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="limitacoes"><div class="wrap">
+  <div class="sec"><span class="k">09</span><h2>Desafios e limitações</h2></div>
+  <p class="lede">O que o método não cobre e as decisões tomadas por causa disso.</p>
+  <div class="lims" id="lims2"></div>
+</div></section>
+
+<style>
+.foot{background:var(--band);color:#fff}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.foot h2{color:#fff;font-size:clamp(24px,3vw,32px)}
+.foot p{color:#ffe3dc;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#a61b1b;font-weight:700;text-decoration:none;margin-top:18px}
+.btn:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
+.foot ul{list-style:none;margin:0;padding:0;font-size:15px}.foot li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.fine{background:var(--bandd);color:#ffe3dc;font-size:14px;padding:14px max(5vw,16px);text-align:center}
+@media(max-width:780px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="foot band"><div class="wrap">
+    <div>
+      <h2>Próxima etapa</h2>
+      <p>Implementar os coletores reais (<code>BatteryManager</code> e JankStats), gravar as execuções em Room e rodar o protocolo em aparelho físico: 5 execuções por cenário, em ordem alternada, com o teste pareado da metodologia.</p>
+      <a class="btn" href="https://github.com/devgabrielbenayon/Toad">Repositório no GitHub</a>
+    </div>
+    <ul>
+      <li><b>Código:</b> <code>github.com/devgabrielbenayon/Toad</code></li>
+      <li><b>Documentação:</b> <code>docs/</code> (arquitetura, ADRs, dados, metodologia, testes, protótipo, referências)</li>
+      <li><b>Branches:</b> <code>feature/*</code> → PR revisado → <code>develop</code> → <code>main</code></li>
+      <li><b>CI:</b> GitHub Actions em todo PR</li>
+    </ul>
+  </div></div>
+  <div class="fine">TOAD · Projeto Seldon · Trilha C, Eficiência Energética · resultados desta página vêm do simulador</div>
+</footer>
+
+<script>
+{
+const team=[
+  {n:'Gabriel Benayon',r:'Líder · Full Stack',gh:'devgabrielbenayon',d:['Repositório, branches, CI e esqueleto app + core','Metodologia e arquitetura (etapa 02)','Referências de ferramentas e projetos','Integração das telas com simulador e regras','Revisão e merge dos PRs']},
+  {n:'Fillipo',r:'QA',gh:'fillipomateus',d:['Plano de testes e protocolo A/B','Metodologia de uso dos dados','Situações S1–S10 e numeração R1–R7','Referências de artigos e validação dos limites','Teste de aceitação das situações']},
+  {n:'Cadu',r:'Backend',gh:'CerSantos',d:['Arquitetura inicial e diagrama','Arquitetura de coleta (etapa 02)','Simulador determinístico S1–S10','Coletores simulados e repositório em memória']},
+  {n:'Wesley',r:'Backend',gh:'wesleyc12',d:['ADR-001 e ADR-002','EnergyCalculator com testes','Contratos do core (etapa 02)','Regras R1–R7 e RunValidator, 44 testes']},
+  {n:'Gabrielly (Gaby)',r:'Frontend',gh:'gpfdoeng23-sketch',d:['README: problema, escopo e métrica','Catálogo dos 10 dados','Wireframes e protótipo no Figma','Telas em Compose, modo noturno e Gráficos','Exportação em PDF e CSV']}
+];
+document.getElementById('crew').innerHTML=team.map(m=>`<article class="mem"><svg class="dot" aria-hidden="true"><use href="#shroom"/></svg><h3>${m.n}</h3><span class="role">${m.r}</span><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul><a href="https://github.com/${m.gh}">@${m.gh}</a></article>`).join('');
+
+const dados=[
+  ['1 · Corrente','BATTERY_PROPERTY_CURRENT_NOW','µA','1 s','Energia'],
+  ['2 · Tensão','EXTRA_VOLTAGE','mV','1 s','Energia'],
+  ['3 · Contador de carga','BATTERY_PROPERTY_CHARGE_COUNTER','µAh','início e fim','Conferência (R7)'],
+  ['4 · Carregador','EXTRA_PLUGGED','sim/não','a cada mudança','Validade (R1)'],
+  ['5 · Nível da bateria','BATTERY_PROPERTY_CAPACITY','%','início e fim','Validade (R2)'],
+  ['6 · Temperatura','EXTRA_TEMPERATURE','0,1 °C','início e fim','Validade (R4)'],
+  ['7 · Tempo de quadro','JankStats','ms','cada quadro','% de quadros lentos'],
+  ['8 · fps real','calculado dos quadros','fps','1 s','Validade (R5)'],
+  ['9 · Brilho','SCREEN_BRIGHTNESS','0–255','início e fim','Validade (R3)'],
+  ['10 · Execução','ExperimentController e Build','id, cenário, ordem','por execução','Liga as amostras']
+];
+document.getElementById('dados').innerHTML=dados.map(d=>`<tr><td data-l="Dado"><b>${d[0]}</b></td><td data-l="Fonte"><code>${d[1]}</code></td><td data-l="Unidade">${d[2]}</td><td data-l="Frequência">${d[3]}</td><td data-l="Uso">${d[4]}</td></tr>`).join('');
+
+const rules=[
+  ['R1','Aparelho fora do carregador durante toda a execução','4','Descarta'],
+  ['R2','Bateria entre 40% e 80% no início e no fim','5','Descarta'],
+  ['R3','Brilho igual no início e no fim; checklist conferido','9','Descarta'],
+  ['R4','Temperatura no início até 2 °C acima da primeira execução','6','Descarta'],
+  ['R5','fps real médio a até 10% da taxa-alvo (A: 54–66, B: 27–33)','8','Descarta'],
+  ['R6','Menos de 5% de amostras faltando (≥ 257 de 270)','1 e 2','Descarta'],
+  ['R7','Energia pelo contador de carga a até 20% da calculada','3','Suspeita']
+];
+document.getElementById('rules').innerHTML=rules.map(r=>`<tr><td class="id" data-l="Regra">${r[0]}</td><td data-l="Critério">${r[1]}</td><td data-l="Dado">${r[2]}</td><td data-l="Se falhar">${r[3]}</td></tr>`).join('');
+
+const sits=[
+  ['S1','Normal','Execução base do cenário A.','ok','Válida'],
+  ['S2','Normal','Execução base do cenário B.','ok','Válida'],
+  ['S3','Carregador','Carregador conectado aos 150 s.','bad','Descartada · R1'],
+  ['S4','Bateria','35% no início (faixa: 40–80%).','bad','Descartada · R2'],
+  ['S5','Temperatura','33,5 °C no início (limite: 32,0 °C).','bad','Descartada · R4'],
+  ['S6','Brilho','Brilho muda de 128 para 200.','bad','Descartada · R3'],
+  ['S7','fps','48 fps reais (faixa do A: 54–66).','bad','Descartada · R5'],
+  ['S8','Amostras','Sem leituras de 150 s a 179 s: 240 de 270.','bad','Descartada · R6'],
+  ['S9','Contador','Contador de carga 25% acima do calculado.','warn','Suspeita · R7'],
+  ['S10','Quadros lentos','8,0% de quadros lentos no B.','warn','Válida, não compensa']
+];
+document.getElementById('sits').innerHTML=sits.map(s=>`<div class="sit"><b>${s[0]} · ${s[1]}</b><p>${s[2]}</p><span class="chip c-${s[3]}">${s[4]}</span></div>`).join('');
+
+const lims=[
+  ['Meta de ≥ 15% de economia','Yan et al. (HotPower ’15): de 60 para 30 fps, 16,0% a 55,7% em 10 jogos. Han et al. (SenSys ’13): 34% em média com taxa adaptada.','Mantida: fica abaixo do menor valor medido.'],
+  ['Até 5% de quadros lentos','Google Play (Performance insights) avalia o percentil 90, aceitando até 10% de quadros acima do limite.','Mantida: mais rígida que o critério do Google.'],
+  ['R5: fps a até 10% do alvo','Limite de quadro lento do Google Play: tempo-alvo mais 6% a 11%.','Mantida: mesma ordem de grandeza.'],
+  ['R4: até 2 °C de diferença','De Vogeleer et al.: cerca de 5% de potência a mais em 10 °C.','Mantida: perto de 1% de viés.'],
+  ['R7: contador a até 20%','Documentação do Android: a resolução do medidor varia por aparelho; os erros se repetem entre testes.','Mantida: pode apertar após a primeira sessão real.']
+];
+document.getElementById('lims').innerHTML=lims.map(l=>`<tr><td data-l="Limite"><b>${l[0]}</b></td><td data-l="Literatura">${l[1]}</td><td data-l="Conclusão">${l[2]}</td></tr>`).join('');
+
+const refs=[
+  ['Medição por software','Android Open Source Project, “Measure device power”.','Testes A/B longos no mesmo aparelho, começando com a mesma carga: base do protocolo e da R2.'],
+  ['Desenho do experimento','L. Cruz (TU Delft), guia de experimentos de eficiência energética; Bokhari et al., ordem de rodízio.','Aquecimento, brilho fixo, rede desligada e a ordem alternada A B B A.'],
+  ['Fluidez','JankStats e Jetpack Macrobenchmark (FrameTimingMetric).','JankStats como fonte do dado 7; percentis P90/P99 do tempo de quadro ficam para a próxima etapa.'],
+  ['Ferramentas de energia','Power Profiler, Perfetto, Batterystats e Battery Historian, Monsoon.','Conferência independente com power rails ou medidor de hardware, quando houver aparelho compatível.']
+];
+document.getElementById('refs').innerHTML=refs.map(r=>`<div class="ref"><h3>${r[0]}</h3><p>${r[1]}</p><p class="use"><b>Uso no TOAD:</b> ${r[2]}</p></div>`).join('');
+
+const lims2=[
+  ['Emulador não mede consumo','O emulador não reporta corrente real. A medição exige aparelho físico; nesta etapa, o simulador do core gera os dados das situações S1–S10.'],
+  ['Precisão do sensor por fabricante','O CURRENT_NOW varia em frequência, unidade e sinal. Por isso o cálculo usa o módulo da corrente e a R7 confere a energia pelo contador de carga.'],
+  ['Contador lido só no início e no fim','A R7 compara o contador com a energia da execução inteira (0:00 a 5:00), o mesmo intervalo, e não só com os 270 s analisados.'],
+  ['Um aparelho não generaliza','O resultado vale para o aparelho testado. Execuções só são comparadas dentro do mesmo aparelho (dado 10).'],
+  ['Poder estatístico com 5 pares','Com 5 execuções por cenário, diferenças pequenas podem sair inconclusivas: no Wilcoxon com 5 pares, o menor p possível é 1/32 ≈ 0,031.'],
+  ['Temperatura ambiente','É anotada, não controlada. A ordem alternada e a comparação aos pares reduzem o efeito de uma sala que esquenta.']
+];
+document.getElementById('lims2').innerHTML=lims2.map(l=>`<div class="lim"><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('');
+
+for(const b of document.querySelectorAll('[data-copy]')){b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copy).textContent;const ok=()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)};try{navigator.clipboard.writeText(t).then(ok,()=>{b.textContent='Selecione e copie'})}catch(e){b.textContent='Selecione e copie'}})}
+
+const fig=document.getElementById('fig');
+const series=[{e:102.29,c:'var(--gray)',dash:'7 5'},{e:85.98,c:'var(--blue)',dash:''}];
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const ml=40,mr=W<520?48:64,mt=12,mb=26,pw=W-ml-mr,phh=H-mt-mb,ymax=120;
+  const x=s=>ml+s/300*pw,y=v=>mt+phh-v/ymax*phh;
+  let g=`<rect x="${x(0)}" y="${mt}" width="${x(30)-x(0)}" height="${phh}" fill="var(--line)" opacity=".7"/>`;
+  for(const v of [0,40,80,120]){g+=`<line x1="${ml}" x2="${ml+pw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${ml-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;}
+  for(const s of (W<520?[0,150,300]:[0,60,120,180,240,300])){g+=`<text x="${x(s)}" y="${H-6}" text-anchor="middle">${Math.floor(s/60)}:${s%60?'30':'00'}</text>`;}
+  for(const sr of series){g+=`<path d="M${x(0)} ${y(0)} L${x(30)} ${y(0)} L${x(300)} ${y(sr.e)}" fill="none" stroke="${sr.c}" stroke-width="3.5" stroke-linecap="round"${sr.dash?` stroke-dasharray="${sr.dash}"`:''}/><circle cx="${x(300)}" cy="${y(sr.e)}" r="5" fill="${sr.c}"/><text x="${x(300)+8}" y="${y(sr.e)+4}" style="font-weight:700;fill:${sr.c}">${sr.e.toFixed(2).replace('.',',')}</text>`;}
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Energia acumulada: A chega a 102,29 mWh e B a 85,98 mWh em 5 minutos">${g}</svg>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+const root=document.documentElement,btn=document.getElementById('tema');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const sync=()=>{btn.textContent=isDark()?'☀':'☾';btn.setAttribute('aria-pressed',String(isDark()))};
+btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('toad-tema',t)}catch(e){}sync();draw()});
+sync();
+}
+</script>
+</body>
+</html>
