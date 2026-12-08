@@ -493,9 +493,9 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 const team=[
   {n:'Gabriel Benayon',r:'Líder · Full Stack',gh:'devgabrielbenayon',d:['Repositório, branches, CI e esqueleto app + core','Metodologia e arquitetura (etapa 02)','Referências de ferramentas e projetos','Integração das telas com simulador e regras','Revisão e merge dos PRs']},
   {n:'Fillipo',r:'QA',gh:'fillipomateus',d:['Plano de testes e protocolo A/B','Metodologia de uso dos dados','Situações S1–S10 e numeração R1–R7','Referências de artigos e validação dos limites','Teste de aceitação das situações']},
-  {n:'Cadu',r:'Backend',gh:'CerSantos',d:['Arquitetura inicial e diagrama','Arquitetura de coleta (etapa 02)','Simulador determinístico S1–S10','Coletores simulados e repositório em memória']},
+  {n:'Carlos Eduardo',r:'Backend',gh:'CerSantos',d:['Arquitetura inicial e diagrama','Arquitetura de coleta (etapa 02)','Simulador determinístico S1–S10','Coletores simulados e repositório em memória']},
   {n:'Wesley',r:'Backend',gh:'wesleyc12',d:['ADR-001 e ADR-002','EnergyCalculator com testes','Contratos do core (etapa 02)','Regras R1–R7 e RunValidator, 44 testes']},
-  {n:'Gabrielly (Gaby)',r:'Frontend',gh:'gpfdoeng23-sketch',d:['README: problema, escopo e métrica','Catálogo dos 10 dados','Wireframes e protótipo no Figma','Telas em Compose, modo noturno e Gráficos','Exportação em PDF e CSV']}
+  {n:'Gabrielly Pinheiro',r:'Frontend',gh:'gpfdoeng23-sketch',d:['README: problema, escopo e métrica','Catálogo dos 10 dados','Wireframes e protótipo no Figma','Telas em Compose, modo noturno e Gráficos','Exportação em PDF e CSV']}
 ];
 document.getElementById('crew').innerHTML=team.map(m=>`<article class="mem"><svg class="dot" aria-hidden="true"><use href="#shroom"/></svg><h3>${m.n}</h3><span class="role">${m.r}</span><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul><a href="https://github.com/${m.gh}">@${m.gh}</a></article>`).join('');
 
