@@ -163,11 +163,6 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
 tr.m01 td{background:color-mix(in srgb,var(--red) 20%,var(--panel))}
 .leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:14px;color:var(--mut)}
 .leg i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line)}
-.basegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
-.basegrid .card p{font-size:15px;color:var(--mut)}
-.srcs{margin:12px 0 0;padding-left:18px;font-size:14.5px}.srcs li{margin:7px 0}
-.srcs a,#bases a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
-@media(max-width:780px){.basegrid{grid-template-columns:1fr}}
 @media(max-width:780px){.two{grid-template-columns:1fr}}
 </style>
 <section class="band" id="experimento"><div class="wrap">
@@ -201,32 +196,6 @@ tr.m01 td{background:color-mix(in srgb,var(--red) 20%,var(--panel))}
     </table>
   </div>
   <p class="leg"><span><i style="background:color-mix(in srgb,var(--red) 20%,var(--panel))"></i>Já coletados desde a Missão 01: corrente e tensão</span><span><i style="background:var(--panel)"></i>Acrescentados na etapa 02</span></p>
-  <div class="basegrid">
-    <div class="card">
-      <h3>A linha de base: por que 60 × 30 fps</h3>
-      <p>O cenário A, a 60 fps, é a linha de base: a taxa que a tela costuma usar ao animar. O B corta pela metade. A comparação segue o estudo mais próximo do nosso, que mediu exatamente 60 × 30 fps no aparelho inteiro.</p>
-      <ul class="srcs">
-        <li><a href="https://engineering.purdue.edu/~hotpower/HotPower_2015_paper_6.pdf">Yan et al., “Optimizing Power Consumption of Mobile Games”</a>, HotPower ’15: de 60 para 30 fps, economia de 16,0% a 55,7% em 10 jogos (média 33,3%); 90% dos jogadores não perceberam.</li>
-        <li><a href="https://www.winlab.rutgers.edu/~yychen/papers/Energy%20Efficient%20Engine%20for%20Frame%20Rate%20Adaptation%20on%20Smartphones.pdf">Han et al., “E3: Energy-Efficient Engine for Frame Rate Adaptation”</a>, SenSys ’13: a potência cresce de forma linear com a taxa de quadros; 34% de economia média.</li>
-        <li><a href="https://developer.android.com/develop/ui/views/animations/adaptive-refresh-rate">Android Developers, “Optimize frame rate with adaptive refresh rate”</a>: animação simples em taxa alta gasta energia à toa; o Android 15 passou a usar taxa menor por padrão.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Medir por software, no mesmo aparelho</h3>
-      <p>A escolha de ler a bateria pelo próprio Android, em vez de um medidor de laboratório, e de comparar A e B sempre no mesmo celular, vem da documentação oficial e dos guias de experimento.</p>
-      <ul class="srcs">
-        <li><a href="https://source.android.com/docs/core/power/device">Android Open Source Project, “Measure device power”</a>: medir com o <code>BatteryManager</code> (corrente, contador de carga, nível); os erros se repetem entre testes, então valem testes A/B longos no mesmo aparelho, começando com a mesma carga.</li>
-        <li><a href="https://luiscruz.github.io/2021/10/10/scientific-guide.html">L. Cruz (TU Delft), guia de experimentos de eficiência energética</a>: aquecimento, “modo zen”, rede desligada, brilho fixo e temperatura controlada.</li>
-        <li><a href="https://arxiv.org/abs/2004.04500">Bokhari, Alexander e Wagner</a>, arXiv 2020: alternar as versões em rodízio para passarem pelos mesmos estados do sistema.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="dados">
-    <table class="stack">
-      <thead><tr><th>Dado</th><th>Por que entrou</th><th>Base</th></tr></thead>
-      <tbody id="bases"></tbody>
-    </table>
-  </div>
 </div></section>
 
 <style>
@@ -577,20 +546,6 @@ const dados=[
 document.getElementById('dados').innerHTML=dados.map((d,i)=>`<tr${i<2?' class="m01"':''}><td data-l="Dado"><b>${d[0]}</b></td><td data-l="Fonte"><code>${d[1]}</code></td><td data-l="Unidade">${d[2]}</td><td data-l="Frequência">${d[3]}</td><td data-l="Uso">${d[4]}</td></tr>`).join('');
 
 
-const A={aosp:['AOSP, Measure device power','https://source.android.com/docs/core/power/device'],yan:['Yan et al. 2015','https://engineering.purdue.edu/~hotpower/HotPower_2015_paper_6.pdf'],carroll:['Carroll e Heiser, USENIX ATC 2010','https://www.usenix.org/conference/usenix-atc-10/analysis-power-consumption-smartphone'],cruz:['Cruz, guia TU Delft','https://luiscruz.github.io/2021/10/10/scientific-guide.html'],vog:['De Vogeleer et al. 2014','https://arxiv.org/abs/1401.4655'],jank:['JankStats (Android)','https://developer.android.com/topic/performance/jankstats'],play:['Google Play, Performance insights','https://support.google.com/googleplay/android-developer/answer/9886355'],bok:['Bokhari et al. 2020','https://arxiv.org/abs/2004.04500'],bala:['Balasubramanian et al., IMC 2009','https://people.cs.umass.edu/~arun/papers/TailEnder.pdf']};
-const L=k=>`<a href="${A[k][1]}">${A[k][0]}</a>`;
-const bases=[
-  ['1 e 2 · Corrente e tensão','Potência = corrente × tensão; somada no tempo, dá a energia de cada execução.',[ 'aosp','yan']],
-  ['3 · Contador de carga','Segundo caminho até a energia, para conferir a conta (R7).',['aosp']],
-  ['4 · Carregador','A medição usa o medidor da própria bateria: na tomada, a corrente não mostra o gasto do app (R1).',['aosp','cruz']],
-  ['5 · Nível da bateria','Começar A e B com carga parecida, fora das pontas da curva de descarga (R2, 40–80%).',['aosp']],
-  ['6 · Temperatura','O calor muda o consumo do processador (R4, até 2 °C de diferença).',['vog','cruz']],
-  ['7 · Tempo de quadro','Mede a fluidez: % de quadros lentos, limite de 5%.',['jank','play']],
-  ['8 · fps real','Confirma que cada cenário rodou na taxa planejada (R5, ± 10%).',['play','yan']],
-  ['9 · Brilho','A tela é o maior consumidor do aparelho; precisa ser igual em A e B (R3).',['carroll','cruz']],
-  ['10 · Dados da execução','Ligar cada leitura à execução, ao cenário, à ordem e ao aparelho; comparar só no mesmo celular.',['bok','aosp']]
-];
-document.getElementById('bases').innerHTML=bases.map(b=>`<tr><td data-l="Dado"><b>${b[0]}</b></td><td data-l="Por que">${b[1]}</td><td data-l="Base">${b[2].map(L).join('<br>')}</td></tr>`).join('');
 const rules=[
   ['R1','Aparelho fora do carregador durante toda a execução','4','Descarta'],
   ['R2','Bateria entre 40% e 80% no início e no fim','5','Descarta'],
