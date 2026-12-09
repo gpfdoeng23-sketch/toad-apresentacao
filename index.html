@@ -67,7 +67,7 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#topo"><svg aria-hidden="true"><use href="#shroom"/></svg>TOAD</a>
   <div class="links">
-    <a href="#equipe">Equipe</a><a href="#experimento">Experimento</a><a href="#regras">Regras</a><a href="#resultados">Resultados</a><a href="#referencias">Referências</a><a href="#arquitetura">Arquitetura</a><a href="#codigo">Código</a><a href="#app">Protótipo e app</a><a href="#github">GitHub</a><a href="#limitacoes">Limitações</a>
+    <a href="#equipe">Equipe</a><a href="#github">GitHub</a><a href="#experimento">Experimento</a><a href="#regras">Regras</a><a href="#resultados">Resultados</a><a href="#referencias">Referências</a><a href="#arquitetura">Arquitetura</a><a href="#codigo">Código</a><a href="#app">Protótipo e app</a><a href="#limitacoes">Limitações</a>
   </div>
   <button class="tema" id="tema" type="button" aria-label="Alternar modo noturno" title="Modo claro / noturno">☾</button>
 </div></nav>
@@ -150,6 +150,28 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
 </div></section>
 
 <style>
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:24px}
+.pr{display:block;text-decoration:none;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.pr:hover,.pr:focus-visible{border-color:var(--red);outline:none}
+.pr .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pr .n{font:700 20px Fredoka,sans-serif;color:var(--red)}
+.pr .st{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.st.m{color:#fff;background:#8250df}.st.o{color:#fff;background:#1a7f37}.st.c{color:var(--mut);background:color-mix(in srgb,var(--mut) 15%,transparent)}
+.pr h3{font-size:17px;margin:6px 0 8px;line-height:1.25}
+.pr .br{display:inline-block;font:600 12.5px "JetBrains Mono",monospace;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);border-radius:6px;padding:2px 8px;overflow-wrap:anywhere}
+.pr ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.pr ul b{color:var(--ink)}
+.drafts{margin-top:14px;font-size:14.5px;color:var(--mut)}
+.drafts a{color:var(--ink)}
+</style>
+<section class="band alt" id="github"><div class="wrap">
+  <div class="sec"><span class="k">02</span><h2>Branches e pull requests do frontend</h2></div>
+  <p class="lede">Histórico real do repositório: cada branch <code>feature/*</code> saiu da <code>develop</code>, virou um PR com “Closes #N”, passou no CI e foi revisada e aprovada pelo Gabriel antes do merge. Clique num cartão para abrir o PR no GitHub (repositório privado: precisa estar logado com uma conta do time). Dados de 09/12/2026.</p>
+  <div class="prs" id="prs"></div>
+  <p class="drafts" id="drafts"></p>
+</div></section>
+
+<style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:26px}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px}
 .alt .card{background:var(--bg)}
@@ -166,7 +188,7 @@ tr.m01 td{background:color-mix(in srgb,var(--red) 20%,var(--panel))}
 @media(max-width:780px){.two{grid-template-columns:1fr}}
 </style>
 <section class="band" id="experimento"><div class="wrap">
-  <div class="sec"><span class="k">02</span><h2>Pergunta, experimento e métrica</h2></div>
+  <div class="sec"><span class="k">03</span><h2>Pergunta, experimento e métrica</h2></div>
   <p class="lede"><b>Pergunta da trilha:</b> como comparar o consumo de energia entre dois cenários de uso de um app Android? O TOAD compara a mesma animação contínua em Compose rodando a duas taxas de quadros.</p>
   <div class="two">
     <div class="card">
@@ -218,7 +240,7 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 @media(max-width:640px){th,td{padding:8px 6px;font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 10px;display:flex;gap:10px}.stack td::before{content:attr(data-l);font:600 13px Inter,sans-serif;color:var(--mut);flex:0 0 6.5em}}
 </style>
 <section class="band alt" id="regras"><div class="wrap">
-  <div class="sec"><span class="k">03</span><h2>Regras de qualidade e situações de teste</h2></div>
+  <div class="sec"><span class="k">04</span><h2>Regras de qualidade e situações de teste</h2></div>
   <p class="lede">O <code>RunValidator</code> aplica as sete regras a cada execução: seis descartam, uma marca como suspeita. As dez situações simuladas mudam uma condição por vez; o teste de aceitação <code>SimulatedSituationsAcceptanceTest</code> confere o resultado esperado de todas em cada PR.</p>
   <div class="tw">
     <table class="stack">
@@ -256,7 +278,7 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 @media(max-width:860px){.res-top,.charts{grid-template-columns:1fr}}
 </style>
 <section class="band" id="resultados"><div class="wrap">
-  <div class="sec"><span class="k">04</span><h2>Resultado da execução simulada base</h2></div>
+  <div class="sec"><span class="k">05</span><h2>Resultado da execução simulada base</h2></div>
   <p class="lede">S1 no cenário A e S2 no cenário B, valores de <code>docs/testes.md</code> (seção 5.1), gerados pelo simulador do <code>core</code> e passados pelas regras R1–R7. As duas execuções são válidas e atingem as duas metas.</p>
   <div class="res-top">
     <div class="verdict"><span class="num">15,95%</span><small>economia de energia do B<br><span class="num">(102,29 − 85,98) ÷ 102,29</span></small></div>
@@ -301,7 +323,7 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 @media(max-width:780px){.refs{grid-template-columns:1fr}}
 </style>
 <section class="band alt" id="referencias"><div class="wrap">
-  <div class="sec"><span class="k">05</span><h2>Referências e validação dos limites</h2></div>
+  <div class="sec"><span class="k">06</span><h2>Referências e validação dos limites</h2></div>
   <p class="lede">Artigos, documentação oficial e ferramentas usados para conferir os limites da metodologia. Nenhum limite precisou mudar. Lista completa em <code>docs/referencias.md</code>.</p>
   <div class="tw">
     <table class="stack">
@@ -330,7 +352,7 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 @media(max-width:560px){.mods{grid-template-columns:1fr}.arrow span{transform:rotate(90deg)}}
 </style>
 <section class="band" id="arquitetura"><div class="wrap">
-  <div class="sec"><span class="k">06</span><h2>Arquitetura</h2></div>
+  <div class="sec"><span class="k">07</span><h2>Arquitetura</h2></div>
   <p class="lede">Dois módulos Gradle com dependência num sentido só. As regras ficam em Kotlin puro e são testadas no CI sem emulador.</p>
   <div class="arch">
     <div>
@@ -362,7 +384,7 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 
 </style>
 <section class="band alt" id="codigo"><div class="wrap">
-  <div class="sec"><span class="k">07</span><h2>Destaques do código</h2></div>
+  <div class="sec"><span class="k">08</span><h2>Destaques do código</h2></div>
   <p class="lede">Trechos do repositório, como estão na <code>develop</code>.</p>
   <div class="codes">
     <div class="cb"><header><b>core · EnergyCalculator.kt</b><button type="button" data-copy="c1">Copiar</button></header>
@@ -439,7 +461,7 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 @media(max-width:900px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.proto{grid-template-columns:1fr}}
 </style>
 <section class="band" id="app"><div class="wrap">
-  <div class="sec"><span class="k">08</span><h2>Protótipo e app</h2></div>
+  <div class="sec"><span class="k">09</span><h2>Protótipo e app</h2></div>
   <p class="lede">Wireframes no Figma, com o fluxo completo navegável em modo claro e noturno, e as telas implementadas em Compose sobre o simulador. Prints exportados do protótipo, nos modos claro e noturno.</p>
   <div class="modo" role="group" aria-label="Telas no modo claro ou noturno"><button type="button" data-modo="claro" aria-pressed="true">Modo claro</button><button type="button" data-modo="noturno" aria-pressed="false">Modo noturno</button></div>
   <div class="phones" id="phones">
@@ -454,28 +476,6 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
     <div class="card"><h3>Protótipo no Figma</h3><p>Fluxo completo com todos os estados: preparação pronta e pendente, aquecimento e coleta, resultados válido, suspeito e descartado.</p>
       <div class="links2"><a class="lk" href="https://www.figma.com/proto/3zuMlTpCLqA0XFIA5mPj0n/?node-id=68-667&amp;starting-point-node-id=68%3A667">Fluxo claro</a><a class="lk" href="https://www.figma.com/proto/3zuMlTpCLqA0XFIA5mPj0n/?node-id=68-1267&amp;starting-point-node-id=68%3A1267">Fluxo noturno</a></div></div>
   </div>
-</div></section>
-
-<style>
-.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:24px}
-.pr{display:block;text-decoration:none;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
-.pr:hover,.pr:focus-visible{border-color:var(--red);outline:none}
-.pr .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.pr .n{font:700 20px Fredoka,sans-serif;color:var(--red)}
-.pr .st{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
-.st.m{color:#fff;background:#8250df}.st.o{color:#fff;background:#1a7f37}.st.c{color:var(--mut);background:color-mix(in srgb,var(--mut) 15%,transparent)}
-.pr h3{font-size:17px;margin:6px 0 8px;line-height:1.25}
-.pr .br{display:inline-block;font:600 12.5px "JetBrains Mono",monospace;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);border-radius:6px;padding:2px 8px;overflow-wrap:anywhere}
-.pr ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
-.pr ul b{color:var(--ink)}
-.drafts{margin-top:14px;font-size:14.5px;color:var(--mut)}
-.drafts a{color:var(--ink)}
-</style>
-<section class="band alt" id="github"><div class="wrap">
-  <div class="sec"><span class="k">09</span><h2>Branches e pull requests do frontend</h2></div>
-  <p class="lede">Histórico real do repositório: cada branch <code>feature/*</code> saiu da <code>develop</code>, virou um PR com “Closes #N”, passou no CI e foi revisada e aprovada pelo Gabriel antes do merge. Clique num cartão para abrir o PR no GitHub (repositório privado: precisa estar logado com uma conta do time). Dados de 09/12/2026.</p>
-  <div class="prs" id="prs"></div>
-  <p class="drafts" id="drafts"></p>
 </div></section>
 
 <style>
