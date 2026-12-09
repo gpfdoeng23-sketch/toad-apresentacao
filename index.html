@@ -67,7 +67,7 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#topo"><svg aria-hidden="true"><use href="#shroom"/></svg>TOAD</a>
   <div class="links">
-    <a href="#equipe">Equipe</a><a href="#experimento">Experimento</a><a href="#regras">Regras</a><a href="#resultados">Resultados</a><a href="#referencias">Referências</a><a href="#arquitetura">Arquitetura</a><a href="#codigo">Código</a><a href="#app">Protótipo e app</a><a href="#limitacoes">Limitações</a>
+    <a href="#equipe">Equipe</a><a href="#experimento">Experimento</a><a href="#regras">Regras</a><a href="#resultados">Resultados</a><a href="#referencias">Referências</a><a href="#arquitetura">Arquitetura</a><a href="#codigo">Código</a><a href="#app">Protótipo e app</a><a href="#github">GitHub</a><a href="#limitacoes">Limitações</a>
   </div>
   <button class="tema" id="tema" type="button" aria-label="Alternar modo noturno" title="Modo claro / noturno">☾</button>
 </div></nav>
@@ -453,6 +453,32 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 </div></section>
 
 <style>
+.gh-fig{position:relative;height:300px;margin-top:22px;background:var(--panel);border:2px solid var(--line);border-radius:20px}
+.gh-fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.gh-fig text{font:12.5px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:18px}
+.pr{display:block;text-decoration:none;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.pr:hover,.pr:focus-visible{border-color:var(--red);outline:none}
+.pr .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pr .n{font:700 20px Fredoka,sans-serif;color:var(--red)}
+.pr .st{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px}
+.st.m{color:#fff;background:#8250df}.st.o{color:#fff;background:#1a7f37}.st.c{color:var(--mut);background:color-mix(in srgb,var(--mut) 15%,transparent)}
+.pr h3{font-size:17px;margin:6px 0 8px;line-height:1.25}
+.pr .br{display:inline-block;font:600 12.5px "JetBrains Mono",monospace;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);border-radius:6px;padding:2px 8px;overflow-wrap:anywhere}
+.pr ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
+.pr ul b{color:var(--ink)}
+.drafts{margin-top:14px;font-size:14.5px;color:var(--mut)}
+.drafts a{color:var(--ink)}
+</style>
+<section class="band alt" id="github"><div class="wrap">
+  <div class="sec"><span class="k">09</span><h2>Branches e pull requests do frontend</h2></div>
+  <p class="lede">Histórico real do repositório: cada branch <code>feature/*</code> saiu da <code>develop</code>, virou um PR com “Closes #N”, passou no CI e foi revisada e aprovada pelo Gabriel antes do merge. Clique num cartão para abrir o PR no GitHub. Dados de 09/12/2026.</p>
+  <div class="gh-fig" id="ghfig" role="img" aria-label="Linha do tempo das branches do frontend saindo e voltando para a develop entre 19/11 e 04/12"></div>
+  <div class="prs" id="prs"></div>
+  <p class="drafts" id="drafts"></p>
+</div></section>
+
+<style>
 .lims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
 .lim{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
 .lim h3{font-size:18px;margin-bottom:6px}
@@ -460,7 +486,7 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 @media(max-width:780px){.lims{grid-template-columns:1fr}}
 </style>
 <section class="band alt" id="limitacoes"><div class="wrap">
-  <div class="sec"><span class="k">09</span><h2>Desafios e limitações</h2></div>
+  <div class="sec"><span class="k">10</span><h2>Desafios e limitações</h2></div>
   <p class="lede">O que o método não cobre e as decisões tomadas por causa disso.</p>
   <div class="lims" id="lims2"></div>
 </div></section>
@@ -586,6 +612,44 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(fig);
 
+
+const G='https://github.com/devgabrielbenayon/Toad/pull/';
+const prs=[
+  {n:17,t:'README com problema, escopo, objetivos e como executar',b:'feature/readme-problema-escopo',i:'#3',a:'19/11',m:'22/11',c:7,add:76,del:25,f:1,rev:'Aprovado por Gabriel',st:'m'},
+  {n:34,t:'Catálogo dos 10 dados vitais',b:'feature/catalogo-dados',i:'#27',a:'24/11',m:'27/11',c:3,add:185,del:1,f:2,rev:'Aprovado por Gabriel',st:'m'},
+  {n:56,t:'Wireframes das telas do protótipo',b:'feature/wireframes-prototipo',i:'#43',a:'28/11',m:'02/12',c:11,add:130,del:1,f:9,rev:'Alterações pedidas, corrigido e aprovado',st:'m'},
+  {n:61,t:'Telas do app em Compose, ligadas ao simulador e às regras, com tela de Gráficos',b:'feature/telas-compose',i:'#48 (e #49)',a:'02/12',m:'02/12',c:12,add:2711,del:38,f:24,rev:'Aprovado por Gabriel',st:'m'},
+  {n:64,t:'Exportar relatório (PDF) e dados (CSV) na tela de Gráficos',b:'feature/exportar-relatorio',i:'#63 e #12',a:'02/12',m:'02/12',c:2,add:null,del:null,f:null,rev:'Aprovado por Gabriel · sobre o #61',st:'m'},
+  {n:67,t:'Protótipo com os botões de Gráficos e a exportação',b:'docs/prototipo-exportacao',i:'#66',a:'04/12',m:null,c:1,add:9,del:3,f:6,rev:'Aguardando revisão · CI verde',st:'o'}
+];
+const fmtN=x=>x.toLocaleString('pt-BR');
+document.getElementById('prs').innerHTML=prs.map(p=>`<a class="pr" href="${G}${p.n}"><div class="top"><span class="n">PR #${p.n}</span><span class="st ${p.st}">${p.st==='m'?'Merged '+p.m:'Aberto'}</span></div><h3>${p.t}</h3><span class="br">${p.b}</span><ul><li>Issue <b>${p.i}</b></li><li><b>${p.c}</b> commit${p.c>1?'s':''}</li>${p.add!=null?`<li><b style="color:var(--ok)">+${fmtN(p.add)}</b> <b style="color:var(--red)">−${fmtN(p.del)}</b> em ${p.f} arquivo${p.f>1?'s':''}</li>`:''}<li>${p.rev}</li></ul></a>`).join('');
+document.getElementById('drafts').innerHTML='Também: <a href="'+G+'52">#52</a> e <a href="'+G+'53">#53</a> (primeiras versões das telas, juntadas no #61) e os rascunhos do backlog <a href="'+G+'18">#18</a> (<code>feature/cenarios-animacao</code>) e <a href="'+G+'19">#19</a> (<code>feature/painel-resultados</code>), fechados depois que o #61 entrou. No total, 21 commits meus na <code>develop</code>.';
+const gf=document.getElementById('ghfig');
+const lanes=[
+  {b:'readme-problema-escopo',pr:17,s:0,e:3,m:true},
+  {b:'cenarios-animacao',pr:18,s:0,e:15,m:false},
+  {b:'catalogo-dados',pr:34,s:5,e:8,m:true},
+  {b:'telas-compose',pr:61,s:8,e:13,m:true},
+  {b:'wireframes-prototipo',pr:56,s:9,e:13,m:true},
+  {b:'exportar-relatorio',pr:64,s:13,e:13.6,m:true},
+  {b:'prototipo-exportacao',pr:67,s:15,e:15.8,m:null}
+];
+function drawGh(){
+  const W=gf.clientWidth,H=gf.clientHeight;if(!W)return;
+  const small=W<640,ml=small?14:16,mr=small?20:40,mt=26,mb=30,pw=W-ml-mr;
+  const days=16,x=d=>ml+d/days*pw,base=H-mb-6,lh=(base-mt-10)/lanes.length;
+  let g='';
+  for(const [d,l] of [[0,'19/11'],[3,'22/11'],[8,'27/11'],[13,'02/12'],[15,'04/12']]){g+=`<line x1="${x(d)}" x2="${x(d)}" y1="${mt-6}" y2="${base}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${x(d)}" y="${H-10}" text-anchor="middle">${l}</text>`;}
+  g+=`<line x1="${x(0)}" x2="${x(days)}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><text x="${x(0)}" y="${mt-10}" style="font-weight:700;fill:var(--ink)">develop</text>`;
+  lanes.forEach((ln,i)=>{const y=mt+10+i*lh,c=ln.m===false?'var(--mut)':'var(--red)',dash=ln.m===false?' stroke-dasharray="6 5"':'';
+    g+=`<path d="M${x(ln.s)} ${base} C${x(ln.s)} ${y},${x(ln.s)} ${y},${x(ln.s)+10} ${y} L${x(ln.e)-10} ${y}${ln.m?` C${x(ln.e)} ${y},${x(ln.e)} ${y},${x(ln.e)} ${base}`:''}" fill="none" stroke="${c}" stroke-width="3"${dash}/>`;
+    g+=`<circle cx="${x(ln.s)}" cy="${base}" r="5" fill="var(--ink)"/>${ln.m?`<circle cx="${x(ln.e)}" cy="${base}" r="6" fill="#8250df"/>`:`<circle cx="${x(ln.e)}" cy="${y}" r="5" fill="${ln.m===null?'#1a7f37':'var(--mut)'}"/>`}`;
+    const label=small?`#${ln.pr}`:`#${ln.pr} · ${ln.b}`; const end=x(ln.s)>W*0.7;
+    g+=`<text x="${end?x(ln.e)+6:x(ln.s)+14}" y="${y-7}" text-anchor="${end?'end':'start'}" style="fill:${c};font-weight:600">${label}</text>`;});
+  gf.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+const ro2=new ResizeObserver(drawGh);ro2.observe(gf);
 const root=document.documentElement,btn=document.getElementById('tema');
 const modoBtns=[...document.querySelectorAll('[data-modo]')];
 const telas=modo=>{for(const im of document.querySelectorAll('#phones img'))im.src=im.dataset[modo];for(const b of modoBtns)b.setAttribute('aria-pressed',String(b.dataset.modo===modo))};
