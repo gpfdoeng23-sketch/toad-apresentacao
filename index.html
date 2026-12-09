@@ -165,14 +165,11 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
 .pr .br{display:inline-block;font:600 12.5px "JetBrains Mono",monospace;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);border-radius:6px;padding:2px 8px;overflow-wrap:anywhere}
 .pr ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut)}
 .pr ul b{color:var(--ink)}
-.drafts{margin-top:14px;font-size:14.5px;color:var(--mut)}
-.drafts a{color:var(--ink)}
 </style>
 <section class="band alt" id="github"><div class="wrap">
   <div class="sec"><span class="k">02</span><h2>Branches e pull requests do frontend</h2></div>
-  <p class="lede">Histórico real do repositório: cada branch <code>feature/*</code> saiu da <code>develop</code>, virou um PR com “Closes #N”, passou no CI e foi revisada e aprovada pelo Gabriel antes do merge. Clique num cartão para abrir o PR no GitHub (repositório privado: precisa estar logado com uma conta do time). Dados de 09/12/2026.</p>
+  <p class="lede">Os pull requests do frontend no repositório do time, um por entrega. Cada cartão abre o PR no GitHub (o repositório é privado, então é preciso estar logado com uma conta do time).</p>
   <div class="prs" id="prs"></div>
-  <p class="drafts" id="drafts"></p>
 </div></section>
 
 <style>
@@ -624,16 +621,15 @@ const ro=new ResizeObserver(draw);ro.observe(fig);
 
 const G='https://github.com/devgabrielbenayon/Toad/pull/';
 const prs=[
-  {n:17,t:'README com problema, escopo, objetivos e como executar',b:'feature/readme-problema-escopo',i:'#3',a:'19/11',m:'22/11',c:7,add:76,del:25,f:1,rev:'Aprovado por Gabriel',st:'m'},
-  {n:34,t:'Catálogo dos 10 dados vitais',b:'feature/catalogo-dados',i:'#27',a:'24/11',m:'27/11',c:3,add:185,del:1,f:2,rev:'Aprovado por Gabriel',st:'m'},
+  {n:17,t:'README com problema, escopo, objetivos e como executar',b:'feature/readme-problema-escopo',i:'#3',a:'19/11',m:'22/11',c:7,add:76,del:25,f:1,rev:'Aprovado',st:'m'},
+  {n:34,t:'Catálogo dos 10 dados vitais',b:'feature/catalogo-dados',i:'#27',a:'24/11',m:'27/11',c:3,add:185,del:1,f:2,rev:'Aprovado',st:'m'},
   {n:56,t:'Wireframes das telas do protótipo',b:'feature/wireframes-prototipo',i:'#43',a:'28/11',m:'02/12',c:11,add:130,del:1,f:9,rev:'Alterações pedidas, corrigido e aprovado',st:'m'},
-  {n:61,t:'Telas do app em Compose, ligadas ao simulador e às regras, com tela de Gráficos',b:'feature/telas-compose',i:'#48 (e #49)',a:'02/12',m:'02/12',c:12,add:2711,del:38,f:24,rev:'Aprovado por Gabriel',st:'m'},
-  {n:64,t:'Exportar relatório (PDF) e dados (CSV) na tela de Gráficos',b:'feature/exportar-relatorio',i:'#63 e #12',a:'02/12',m:'02/12',c:2,add:null,del:null,f:null,rev:'Aprovado por Gabriel · sobre o #61',st:'m'},
+  {n:61,t:'Telas do app em Compose, ligadas ao simulador e às regras, com tela de Gráficos',b:'feature/telas-compose',i:'#48 (e #49)',a:'02/12',m:'02/12',c:12,add:2711,del:38,f:24,rev:'Aprovado',st:'m'},
+  {n:64,t:'Exportar relatório (PDF) e dados (CSV) na tela de Gráficos',b:'feature/exportar-relatorio',i:'#63 e #12',a:'02/12',m:'02/12',c:2,add:null,del:null,f:null,rev:'Aprovado · feito sobre o #61',st:'m'},
   {n:67,t:'Protótipo com os botões de Gráficos e a exportação',b:'docs/prototipo-exportacao',i:'#66',a:'04/12',m:null,c:1,add:9,del:3,f:6,rev:'Aguardando revisão · CI verde',st:'o'}
 ];
 const fmtN=x=>x.toLocaleString('pt-BR');
 document.getElementById('prs').innerHTML=prs.map(p=>`<a class="pr" href="${G}${p.n}"><div class="top"><span class="n">PR #${p.n}</span><span class="st ${p.st}">${p.st==='m'?'Merged '+p.m:'Aberto'}</span></div><h3>${p.t}</h3><span class="br">${p.b}</span><ul><li>Issue <b>${p.i}</b></li><li><b>${p.c}</b> commit${p.c>1?'s':''}</li>${p.add!=null?`<li><b style="color:var(--ok)">+${fmtN(p.add)}</b> <b style="color:var(--red)">−${fmtN(p.del)}</b> em ${p.f} arquivo${p.f>1?'s':''}</li>`:''}<li>${p.rev}</li></ul></a>`).join('');
-document.getElementById('drafts').innerHTML='Também: <a href="'+G+'52">#52</a> e <a href="'+G+'53">#53</a> (primeiras versões das telas, juntadas no #61) e os rascunhos do backlog <a href="'+G+'18">#18</a> (<code>feature/cenarios-animacao</code>) e <a href="'+G+'19">#19</a> (<code>feature/painel-resultados</code>), fechados depois que o #61 entrou. No total, 21 commits meus na <code>develop</code>.';
 
 const root=document.documentElement,btn=document.getElementById('tema');
 const modoBtns=[...document.querySelectorAll('[data-modo]')];
