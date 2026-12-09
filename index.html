@@ -184,6 +184,7 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
 .dados{margin-top:26px;overflow-x:auto}
 tr.m01 td{background:color-mix(in srgb,var(--red) 20%,var(--panel))}
 .leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:14px;color:var(--mut)}
+.leg a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
 .leg i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line)}
 @media(max-width:780px){.two{grid-template-columns:1fr}}
 </style>
@@ -218,6 +219,7 @@ tr.m01 td{background:color-mix(in srgb,var(--red) 20%,var(--panel))}
     </table>
   </div>
   <p class="leg"><span><i style="background:color-mix(in srgb,var(--red) 20%,var(--panel))"></i>Já coletados desde a Missão 01: corrente e tensão</span><span><i style="background:var(--panel)"></i>Acrescentados na etapa 02</span></p>
+  <p class="leg">Referência: documentação oficial do Android (<a href="https://developer.android.com/reference/android/os/BatteryManager">BatteryManager</a>, <a href="https://developer.android.com/reference/android/content/Intent#ACTION_BATTERY_CHANGED">ACTION_BATTERY_CHANGED</a>, <a href="https://developer.android.com/reference/android/provider/Settings.System#SCREEN_BRIGHTNESS">Settings.System.SCREEN_BRIGHTNESS</a> e <a href="https://developer.android.com/topic/performance/jankstats">JankStats</a>).</p>
 </div></section>
 
 <style>
