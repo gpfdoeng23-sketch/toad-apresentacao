@@ -423,6 +423,10 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 .ph figcaption{margin-top:14px}
 .ph figcaption b{font:600 18px Fredoka,sans-serif;display:block}
 .ph figcaption span{font-size:14px;color:var(--mut)}
+.modo{display:inline-flex;gap:4px;margin-top:20px;padding:4px;border-radius:999px;background:var(--panel);border:2px solid var(--line)}
+.modo button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.modo button[aria-pressed=true]{background:var(--red);color:#fff}
+.modo button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .proto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .proto .card p{font-size:14.5px;color:var(--mut)}
 .links2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -432,12 +436,13 @@ td.id{font:700 17px Fredoka,sans-serif;color:var(--red);white-space:nowrap}
 </style>
 <section class="band" id="app"><div class="wrap">
   <div class="sec"><span class="k">08</span><h2>Protótipo e app</h2></div>
-  <p class="lede">Wireframes no Figma, com o fluxo completo navegável em modo claro e noturno, e as telas implementadas em Compose sobre o simulador. Prints exportados do protótipo.</p>
-  <div class="phones">
-    <figure class="ph"><img src="img/execucao.jpg" alt="Tela de Execução do cenário A durante a coleta" loading="lazy" width="540" height="1272"><figcaption><b>Execução</b><span>Cronômetro de 5 min com a fase, fita de quadros, corrente, tensão, potência, fps real, quadros lentos e amostras úteis.</span></figcaption></figure>
-    <figure class="ph"><img src="img/resultado.jpg" alt="Tela de Resultado do cenário A, válida, com 102,29 mWh" loading="lazy" width="540" height="1272"><figcaption><b>Resultado</b><span>Status da execução (válida, suspeita ou descartada) com a regra que falhou, energia nos 270 s e contador de carga.</span></figcaption></figure>
-    <figure class="ph"><img src="img/comparacao.jpg" alt="Tela de Comparação A × B, B gasta 15,95% menos energia" loading="lazy" width="540" height="1200"><figcaption><b>Comparação A × B</b><span>Economia com a fórmula, tabela A × B, decisão pelas duas metas e barras de energia.</span></figcaption></figure>
-    <figure class="ph"><img src="img/graficos.jpg" alt="Tela de Gráficos, aba Monitoramento, com os botões de exportar" loading="lazy" width="540" height="1335"><figcaption><b>Gráficos</b><span>Potência, fps e energia acumulada ao vivo; aba de comparação; exportação em PDF e CSV.</span></figcaption></figure>
+  <p class="lede">Wireframes no Figma, com o fluxo completo navegável em modo claro e noturno, e as telas implementadas em Compose sobre o simulador. Prints exportados do protótipo, nos modos claro e noturno.</p>
+  <div class="modo" role="group" aria-label="Telas no modo claro ou noturno"><button type="button" data-modo="claro" aria-pressed="true">Modo claro</button><button type="button" data-modo="noturno" aria-pressed="false">Modo noturno</button></div>
+  <div class="phones" id="phones">
+    <figure class="ph"><img src="img/execucao.jpg" data-claro="img/execucao.jpg" data-noturno="img/execucao-noturno.jpg" alt="Tela de Execução do cenário A durante a coleta" loading="lazy" width="540" height="1272"><figcaption><b>Execução</b><span>Cronômetro de 5 min com a fase, fita de quadros, corrente, tensão, potência, fps real, quadros lentos e amostras úteis.</span></figcaption></figure>
+    <figure class="ph"><img src="img/resultado.jpg" data-claro="img/resultado.jpg" data-noturno="img/resultado-noturno.jpg" alt="Tela de Resultado do cenário A, válida, com 102,29 mWh" loading="lazy" width="540" height="1272"><figcaption><b>Resultado</b><span>Status da execução (válida, suspeita ou descartada) com a regra que falhou, energia nos 270 s e contador de carga.</span></figcaption></figure>
+    <figure class="ph"><img src="img/comparacao.jpg" data-claro="img/comparacao.jpg" data-noturno="img/comparacao-noturno.jpg" alt="Tela de Comparação A × B, B gasta 15,95% menos energia" loading="lazy" width="540" height="1200"><figcaption><b>Comparação A × B</b><span>Economia com a fórmula, tabela A × B, decisão pelas duas metas e barras de energia.</span></figcaption></figure>
+    <figure class="ph"><img src="img/graficos.jpg" data-claro="img/graficos.jpg" data-noturno="img/graficos-noturno.jpg" alt="Tela de Gráficos, aba Monitoramento, com os botões de exportar" loading="lazy" width="540" height="1335"><figcaption><b>Gráficos</b><span>Potência, fps e energia acumulada ao vivo; aba de comparação; exportação em PDF e CSV.</span></figcaption></figure>
   </div>
   <div class="proto">
     <div class="card"><h3>Preparação</h3><p>Checklist do protocolo, conferência manual e escolha da situação simulada (S1–S10) de cada cenário. Os botões de iniciar só liberam com tudo conferido.</p></div>
@@ -582,8 +587,11 @@ function draw(){
 const ro=new ResizeObserver(draw);ro.observe(fig);
 
 const root=document.documentElement,btn=document.getElementById('tema');
+const modoBtns=[...document.querySelectorAll('[data-modo]')];
+const telas=modo=>{for(const im of document.querySelectorAll('#phones img'))im.src=im.dataset[modo];for(const b of modoBtns)b.setAttribute('aria-pressed',String(b.dataset.modo===modo))};
+for(const b of modoBtns)b.addEventListener('click',()=>telas(b.dataset.modo));
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-const sync=()=>{btn.textContent=isDark()?'☀':'☾';btn.setAttribute('aria-pressed',String(isDark()))};
+const sync=()=>{btn.textContent=isDark()?'☀':'☾';btn.setAttribute('aria-pressed',String(isDark()));telas(isDark()?'noturno':'claro')};
 btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('toad-tema',t)}catch(e){}sync();draw()});
 sync();
 }
