@@ -160,6 +160,9 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
 .goal .row b{display:block;font:700 28px Fredoka,sans-serif;color:var(--red)}
 .goal .row span{font-size:14px}
 .dados{margin-top:26px;overflow-x:auto}
+tr.m01 td{background:color-mix(in srgb,var(--red) 20%,var(--panel))}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:14px;color:var(--mut)}
+.leg i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line)}
 .basegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
 .basegrid .card p{font-size:15px;color:var(--mut)}
 .srcs{margin:12px 0 0;padding-left:18px;font-size:14.5px}.srcs li{margin:7px 0}
@@ -197,6 +200,7 @@ p{margin:0}a{color:inherit}code{font-family:"JetBrains Mono",ui-monospace,monosp
       <tbody id="dados"></tbody>
     </table>
   </div>
+  <p class="leg"><span><i style="background:color-mix(in srgb,var(--red) 20%,var(--panel))"></i>Já coletados desde a Missão 01: corrente e tensão</span><span><i style="background:var(--panel)"></i>Acrescentados na etapa 02</span></p>
   <div class="basegrid">
     <div class="card">
       <h3>A linha de base: por que 60 × 30 fps</h3>
@@ -570,7 +574,7 @@ const dados=[
   ['9 · Brilho','SCREEN_BRIGHTNESS','0–255','início e fim','Validade (R3)'],
   ['10 · Execução','ExperimentController e Build','id, cenário, ordem','por execução','Liga as amostras']
 ];
-document.getElementById('dados').innerHTML=dados.map(d=>`<tr><td data-l="Dado"><b>${d[0]}</b></td><td data-l="Fonte"><code>${d[1]}</code></td><td data-l="Unidade">${d[2]}</td><td data-l="Frequência">${d[3]}</td><td data-l="Uso">${d[4]}</td></tr>`).join('');
+document.getElementById('dados').innerHTML=dados.map((d,i)=>`<tr${i<2?' class="m01"':''}><td data-l="Dado"><b>${d[0]}</b></td><td data-l="Fonte"><code>${d[1]}</code></td><td data-l="Unidade">${d[2]}</td><td data-l="Frequência">${d[3]}</td><td data-l="Uso">${d[4]}</td></tr>`).join('');
 
 
 const A={aosp:['AOSP, Measure device power','https://source.android.com/docs/core/power/device'],yan:['Yan et al. 2015','https://engineering.purdue.edu/~hotpower/HotPower_2015_paper_6.pdf'],carroll:['Carroll e Heiser, USENIX ATC 2010','https://www.usenix.org/conference/usenix-atc-10/analysis-power-consumption-smartphone'],cruz:['Cruz, guia TU Delft','https://luiscruz.github.io/2021/10/10/scientific-guide.html'],vog:['De Vogeleer et al. 2014','https://arxiv.org/abs/1401.4655'],jank:['JankStats (Android)','https://developer.android.com/topic/performance/jankstats'],play:['Google Play, Performance insights','https://support.google.com/googleplay/android-developer/answer/9886355'],bok:['Bokhari et al. 2020','https://arxiv.org/abs/2004.04500'],bala:['Balasubramanian et al., IMC 2009','https://people.cs.umass.edu/~arun/papers/TailEnder.pdf']};
