@@ -735,6 +735,19 @@ sync();
 .km{font-size:12.5px;color:var(--mut)}
 @media(max-width:1000px){.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}.hl{grid-template-columns:1fr}}
 @media(max-width:600px){.kanban{grid-template-columns:1fr}.prog{flex-direction:column;border-radius:14px}.prog span{flex:none!important}}
+.rbox{margin-top:20px;border:3px solid var(--red);background:color-mix(in srgb,var(--red) 9%,var(--panel));border-radius:20px;padding:18px 20px}
+.rbox h3{font:600 20px Fredoka,sans-serif;color:var(--red)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.rr{background:var(--panel);border:2px solid color-mix(in srgb,var(--red) 40%,transparent);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.rr>b{font:600 18px Fredoka,sans-serif}
+.rtag{align-self:flex-start;font:700 15px Fredoka,sans-serif;color:#fff;background:var(--red);border-radius:999px;padding:2px 12px}
+.ba{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:start;font-size:14.5px}
+.ba p{color:var(--mut)}.ba strong{color:var(--ink)}
+.bef,.aft{font:700 12.5px Inter,sans-serif;text-align:center;border-radius:999px;padding:3px 0}
+.bef{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent);text-decoration:line-through}
+.aft{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.rr small{font-size:12.5px;color:var(--mut)}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}}
 .tl figure.good{border-color:var(--ok)}
 #v2 .sub2{font:600 clamp(20px,2.4vw,26px) Fredoka,sans-serif;margin-top:34px}
 #v2 .alt .chart,#v2 .alt .kpi{background:var(--bg)}
@@ -809,6 +822,19 @@ sync();
   <div class="sec"><span class="k">03</span><h2>Erros e acertos da coleta</h2></div>
   <p class="lede">Cada falha virou uma correção no app ou no protocolo. Toque no print para ampliar.</p>
   <div class="steps"><span class="s-bad">5 testes com falha</span><i>→</i><span class="s-fix">6 correções</span><i>→</i><span class="s-ok">A e B válidos</span></div>
+  <div class="rbox" role="note" aria-label="Regras alteradas depois dos testes">
+    <h3>Regras alteradas depois dos testes</h3>
+    <div class="rgrid">
+      <div class="rr"><span class="rtag">R4</span><b>Temperatura</b>
+        <div class="ba"><span class="bef">Antes</span><p>Referência fixa de <strong>30,0&nbsp;°C</strong> (valor do simulador): limite de 32,0&nbsp;°C para qualquer aparelho.</p></div>
+        <div class="ba"><span class="aft">Depois</span><p>Referência = temperatura do início da <strong>1ª execução da sessão</strong>, + 2&nbsp;°C. No S23: 30,1&nbsp;°C → limite de 32,1&nbsp;°C.</p></div>
+        <small>Teste 1 · PR #73</small></div>
+      <div class="rr"><span class="rtag">R7</span><b>Contador de carga</b>
+        <div class="ba"><span class="bef">Antes</span><p>Contador a até <strong>20%</strong> da energia calculada, em qualquer execução.</p></div>
+        <div class="ba"><span class="aft">Depois</span><p>Queda de <strong>50&nbsp;mAh ou mais</strong>: até 20%. Queda <strong>menor que 50&nbsp;mAh</strong>: entre metade e o dobro do calculado.</p></div>
+        <small>Testes 3 e 5 · issue #75 · PR #76</small></div>
+    </div>
+  </div>
   <div class="tl" id="tl">
     <figure class=""><img src="img/coleta/01-1858-A-descartada-R4-R5.jpg" alt="Resultado descartado por R4 e R5" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>Teste 1 · A</b><span class="chip c-bad">Descartada</span></div><div class="why"><span>R4 · R5</span>referência de temperatura fixa e sem fps real</div><div class="fixl">→ R4 pela 1ª execução + #14 no build</div></figcaption></figure>
     <figure class=""><img src="img/coleta/02-1930-A-descartada-R5-fps-49.jpg" alt="Resultado descartado por R5, fps real de 49,1" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>Teste 2 · A</b><span class="chip c-bad">Descartada</span></div><div class="why"><span>R5</span>49,1 fps: tela em Adaptável (48 Hz)</div><div class="fixl">→ tela em Padrão (60 Hz)</div></figcaption></figure>
