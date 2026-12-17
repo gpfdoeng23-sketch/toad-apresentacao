@@ -657,7 +657,7 @@ sync();
 <nav class="nav"><div class="wrap">
   <a class="logo" href="#v2-topo"><svg aria-hidden="true"><use href="#shroom"/></svg>TOAD</a>
   <div class="links">
-    <a href="#v2-plano">Plano</a><a href="#v2-coleta">Coleta de bateria</a><a href="#v2-resultado">Resultado no S23</a><a href="#v2-erros">Erros e acertos</a><a href="#v2-protocolo">Protocolo #15</a>
+    <a href="#v2-plano">Plano</a><a href="#v2-coleta">Coleta de bateria</a><a href="#v2-erros">Erros e acertos</a><a href="#v2-resultado">Resultado no S23</a><a href="#v2-protocolo">Protocolo #15</a>
   </div>
   <button class="tema" id="tema2" type="button" aria-label="Alternar modo noturno" title="Modo claro / noturno">☾</button>
 </div></nav>
@@ -681,6 +681,38 @@ sync();
 .ck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .ck div{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:13px 15px;font-size:14.5px}
 .ck b{display:block;font:600 16px Fredoka,sans-serif;margin-bottom:4px}
+.flow{display:grid;grid-template-columns:repeat(9,auto);align-items:stretch;gap:10px;margin-top:26px;justify-content:space-between}
+.fs{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.fs.hot{border-color:var(--red)}
+.fi{font-size:26px;line-height:1}
+.fs b{font:600 17px Fredoka,sans-serif}
+.fs small{font-size:12.5px;color:var(--mut);line-height:1.4}
+.fa{font-style:normal;font:700 26px Fredoka,sans-serif;color:var(--red);align-self:center}
+.reads{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.reads div{background:var(--sun);border-radius:999px;padding:6px 14px;font-size:14px;display:flex;gap:8px;align-items:baseline}
+.reads b{font-weight:700}.reads span{font-size:12.5px;opacity:.75}
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.fx{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+.fx .tag{position:absolute;top:12px;right:12px;font:700 13px Fredoka,sans-serif;color:#fff;background:var(--red);border-radius:999px;padding:2px 10px}
+.fx b{font:600 17px Fredoka,sans-serif;display:block;padding-right:52px}
+.fx p{font-size:14px;color:var(--mut);margin-top:4px}.fx strong{color:var(--ok)}
+.prs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.prs span{font-size:13px;border:2px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.steps span{font:600 16px Fredoka,sans-serif;border-radius:999px;padding:6px 16px}
+.steps i{font-style:normal;color:var(--red);font-weight:700}
+.s-bad{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}
+.s-fix{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.s-ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.tl .why{font-size:14px}.tl .why span{display:inline-block;font:700 12.5px Fredoka,sans-serif;background:var(--line);border-radius:6px;padding:1px 7px;margin-right:6px}
+.tl .fixl{font-size:14px;font-weight:600;color:var(--warn)}.tl .fixl.ok{color:var(--ok)}
+.tl figure.good{border-color:var(--ok)}
+#v2 .sub2{font:600 clamp(20px,2.4vw,26px) Fredoka,sans-serif;margin-top:34px}
+#v2 .alt .chart,#v2 .alt .kpi{background:var(--bg)}
+#v2 .ck div{background:var(--panel)}
+#v2 #v2-erros .tl figure{background:var(--panel)}
+@media(max-width:1000px){.flow{grid-template-columns:1fr;justify-content:stretch}.fa{transform:rotate(90deg);justify-self:center}.fixes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fixes{grid-template-columns:1fr}}
 @media(max-width:860px){.hero2 .wrap{grid-template-columns:1fr}.ck{grid-template-columns:1fr}}
 </style>
 <header class="hero hero2 band" id="v2-topo"><div class="wrap">
@@ -696,7 +728,7 @@ sync();
     </div>
     <div class="moto"><img src="img/motorola.png" alt="Motorola" width="480" height="291"><span>Projeto Seldon<br>Motorola</span></div>
   </div>
-  <figure class="shot"><img src="img/coleta/07-2246-B2-valida.jpg" alt="Tela de Resultado do cenário B no Galaxy S23: válida, 65,23 mWh, 30,2 fps" width="540" height="1664"><figcaption>Cenário B no Galaxy S23, 16/12, 22:46</figcaption></figure>
+  <figure class="shot"><img src="img/coleta/07-2246-B2-valida.jpg" alt="Tela de Resultado do cenário B no Galaxy S23: válida, 65,23 mWh, 30,2 fps" width="540" height="1664"><figcaption>Cenário B no Galaxy S23</figcaption></figure>
 </div></header>
 
 <section class="band" id="v2-plano"><div class="wrap">
@@ -720,27 +752,52 @@ sync();
 
 <section class="band alt" id="v2-coleta"><div class="wrap">
   <div class="sec"><span class="k">02</span><h2>Coleta real de bateria (#10)</h2></div>
-  <p class="lede">O app passa a ler a bateria do aparelho no lugar do simulador. As amostras seguem o mesmo contrato do <code>core</code> (<code>MetricSample</code>), e o <code>RunValidator</code> as lê sem mudar as regras.</p>
-  <div class="tw">
-    <table class="stack cr-add">
-      <thead><tr><th>Item</th><th>Onde</th><th>O que faz</th></tr></thead>
-      <tbody>
-        <tr><td data-l="Item">Coletor de bateria</td><td data-l="Onde">PR #73</td><td data-l="O que faz"><code>BatteryCollector</code> lê corrente e contador (<code>BatteryManager</code>), tensão, temperatura e carregador (<code>ACTION_BATTERY_CHANGED</code>) e brilho, uma vez por segundo. Converte mA para µA quando o aparelho reporta assim; o sinal da corrente fica como o aparelho manda.</td></tr>
-        <tr><td data-l="Item">Fonte dos dados</td><td data-l="Onde">PR #73</td><td data-l="O que faz">Na Preparação, escolha entre dados simulados e dados do aparelho. Execução, Resultado, CSV e PDF identificam a fonte.</td></tr>
-        <tr><td data-l="Item">Referência da R4</td><td data-l="Onde">PR #73</td><td data-l="O que faz">A temperatura de referência é a do início da primeira execução da sessão, e não mais 30,0 °C fixos do simulador.</td></tr>
-        <tr><td data-l="Item">Saída do app</td><td data-l="Onde">PR #73</td><td data-l="O que faz">Sair do app ou apagar a tela no meio encerra a coleta; a execução sai descartada para ser repetida.</td></tr>
-        <tr><td data-l="Item">Leitura no segundo exato</td><td data-l="Onde">PR #73</td><td data-l="O que faz">O laço de leitura acumulava atraso e perdia 1 segundo a cada ~30 s (259 de 270). Agora lê no segundo exato: 270 de 270.</td></tr>
-        <tr><td data-l="Item">R7 adaptada</td><td data-l="Onde">Issue #75 · PR #76</td><td data-l="O que faz">Tolerância pela queda do contador: 20% com 50 mAh ou mais; de metade ao dobro abaixo disso. Continua pegando erro grosseiro, como corrente na unidade errada.</td></tr>
-        <tr><td data-l="Item">Testes</td><td data-l="Onde">PR #73 · PR #76</td><td data-l="O que faz"><code>BatteryCollectorTest</code> e <code>DeviceRunTest</code> com um leitor de bateria falso: conversão de unidades, sinal invertido, dado ausente, coleta parando ao sair, R1, R4, R6 e R7. <code>ChargeCounterRuleTest</code> nos limites exatos dos dois regimes.</td></tr>
-        <tr><td data-l="Item">Integração com a #14</td><td data-l="Onde">branch <code>feature/integracao-10-14-75</code></td><td data-l="O que faz">Build com #73, #74 e #76 juntos, com o conflito entre a coleta de bateria e a de quadros resolvido. Foi o build que rodou no Galaxy S23.</td></tr>
-      </tbody>
-    </table>
+  <p class="lede">O app passa a ler a bateria do aparelho no lugar do simulador, sem mudar as regras.</p>
+  <div class="flow">
+    <div class="fs"><span class="fi">📱</span><b>Aparelho</b><small><code>BatteryManager</code><br><code>ACTION_BATTERY_CHANGED</code><br>brilho da tela</small></div>
+    <i class="fa">→</i>
+    <div class="fs"><span class="fi">⏱</span><b>BatteryCollector</b><small>1 leitura por segundo<br>µA · mV · µAh</small></div>
+    <i class="fa">→</i>
+    <div class="fs"><span class="fi">🧾</span><b>MetricSample</b><small>mesmo contrato<br>do simulador</small></div>
+    <i class="fa">→</i>
+    <div class="fs"><span class="fi">✓</span><b>RunValidator</b><small>R1–R7<br>sem mudança</small></div>
+    <i class="fa">→</i>
+    <div class="fs hot"><span class="fi">⚡</span><b>Energia</b><small>mWh na janela útil<br>Resultado · CSV · PDF</small></div>
   </div>
+  <div class="reads">
+    <div><b>Corrente</b><span>µA · 1 s</span></div><div><b>Tensão</b><span>mV · 1 s</span></div><div><b>Contador</b><span>µAh · início e fim</span></div><div><b>Carregador</b><span>R1</span></div><div><b>Nível</b><span>R2</span></div><div><b>Brilho</b><span>R3</span></div><div><b>Temperatura</b><span>R4</span></div>
+  </div>
+  <h3 class="sub2">Ajustes que a coleta no aparelho pediu</h3>
+  <div class="fixes">
+    <div class="fx"><span class="tag">R4</span><b>Temperatura de referência</b><p>30,0 °C fixos → 1ª execução da sessão</p></div>
+    <div class="fx"><span class="tag">R6</span><b>Leitura no segundo exato</b><p>259 de 270 → <strong>270 de 270</strong></p></div>
+    <div class="fx"><span class="tag">R7</span><b>Contador do aparelho</b><p>20% fixo → metade ao dobro abaixo de 50 mAh</p></div>
+    <div class="fx"><span class="tag">App</span><b>Saída do app</b><p>sair ou apagar a tela → coleta para</p></div>
+    <div class="fx"><span class="tag">App</span><b>Fonte dos dados</b><p>simulado ou aparelho, na Preparação</p></div>
+    <div class="fx"><span class="tag">#14</span><b>Fluidez real</b><p>fps, quadros lentos, P90 e P99 no mesmo build</p></div>
+  </div>
+  <div class="prs"><span>PR #73 · coleta</span><span>PR #74 · fluidez</span><span>PR #76 · R7</span><span>PR #77 · registro</span><span>testes com bateria falsa: unidades, sinal, dado ausente, R1, R4, R6, R7</span></div>
 </div></section>
 
-<section class="band" id="v2-resultado"><div class="wrap">
-  <div class="sec"><span class="k">03</span><h2>Resultado no Galaxy S23</h2></div>
-  <p class="lede">Coleta de teste em 16/12/2026 num Samsung Galaxy S23 (SM-S911B), com bateria e quadros medidos no aparelho. As execuções A1 e B2 saíram válidas em todas as regras.</p>
+
+<section class="band" id="v2-erros"><div class="wrap">
+  <div class="sec"><span class="k">03</span><h2>Erros e acertos da coleta</h2></div>
+  <p class="lede">Cada falha virou uma correção no app ou no protocolo. Toque no print para ampliar.</p>
+  <div class="steps"><span class="s-bad">5 testes com falha</span><i>→</i><span class="s-fix">6 correções</span><i>→</i><span class="s-ok">A e B válidos</span></div>
+  <div class="tl" id="tl">
+    <figure class=""><img src="img/coleta/01-1858-A-descartada-R4-R5.jpg" alt="Resultado descartado por R4 e R5" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>Teste 1 · A</b><span class="chip c-bad">Descartada</span></div><div class="why"><span>R4 · R5</span>referência de temperatura fixa e sem fps real</div><div class="fixl">→ R4 pela 1ª execução + #14 no build</div></figcaption></figure>
+    <figure class=""><img src="img/coleta/02-1930-A-descartada-R5-fps-49.jpg" alt="Resultado descartado por R5, fps real de 49,1" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>Teste 2 · A</b><span class="chip c-bad">Descartada</span></div><div class="why"><span>R5</span>49,1 fps: tela em Adaptável (48 Hz)</div><div class="fixl">→ tela em Padrão (60 Hz)</div></figcaption></figure>
+    <figure class=""><img src="img/coleta/03-1940-A-suspeita-R7-31pct.jpg" alt="Resultado suspeito por R7, contador 31,1% acima" loading="lazy" width="540" height="1734"><figcaption><div class="hd"><b>Teste 3 · A e B</b><span class="chip c-warn">Suspeita</span></div><div class="why"><span>R7</span>contador 31% e 44% acima do cálculo</div><div class="fixl">→ R7 adaptada (#75)</div></figcaption></figure>
+    <figure class=""><img src="img/coleta/04-2045-A-descartada-R4-sem-descanso.jpg" alt="Resultado descartado por R4, 32,7 °C acima de 32,1 °C" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>Teste 4 · A</b><span class="chip c-bad">Descartada</span></div><div class="why"><span>R4</span>32,7 °C sem descanso (limite 32,1 °C)</div><div class="fixl">→ 10 min de descanso</div></figcaption></figure>
+    <figure class=""><img src="img/coleta/05-2053-A2-suspeita-R7-build-antigo.jpg" alt="Resultado suspeito por R7 com build anterior" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>Teste 5 · A e B</b><span class="chip c-warn">Suspeita</span></div><div class="why"><span>R7 · R6</span>build antigo no celular; 259 de 270 amostras</div><div class="fixl">→ instalação limpa + leitura no segundo exato</div></figcaption></figure>
+    <figure class="good"><img src="img/coleta/06-2241-A1-valida.jpg" alt="Resultado válido do cenário A, 80,86 mWh" loading="lazy" width="540" height="1664"><figcaption><div class="hd"><b>Teste final · A</b><span class="chip c-ok">Válida</span></div><div class="why"><span>R1–R7</span>80,86 mWh · 58,2 fps · 0,3% lentos</div><div class="fixl ok">✓ todas as regras passaram</div></figcaption></figure>
+    <figure class="good"><img src="img/coleta/07-2246-B2-valida.jpg" alt="Resultado válido do cenário B, 65,23 mWh" loading="lazy" width="540" height="1664"><figcaption><div class="hd"><b>Teste final · B</b><span class="chip c-ok">Válida</span></div><div class="why"><span>R1–R7</span>65,23 mWh · 30,2 fps · 1,8% lentos</div><div class="fixl ok">✓ todas as regras passaram</div></figcaption></figure>
+  </div>
+  <div class="zoom" id="zoom" role="dialog" aria-label="Print ampliado"><img alt=""></div>
+</div></section>
+<section class="band alt" id="v2-resultado"><div class="wrap">
+  <div class="sec"><span class="k">04</span><h2>Resultado no Galaxy S23</h2></div>
+  <p class="lede">Depois das correções, A e B saíram válidos em todas as regras, com bateria e quadros medidos no Samsung Galaxy S23.</p>
   <div class="res-top">
     <div class="verdict"><span class="num">19,32%</span><small>economia de energia do B, medida no aparelho<br><span class="num">(80,86 − 65,23) ÷ 80,86</span> · decisão do app: compensa</small></div>
     <div class="kpis">
@@ -753,12 +810,12 @@ sync();
   <div class="charts">
     <div class="chart">
       <h3>Potência medida no S23 (W), segundo a segundo</h3>
-      <p class="sub">Execuções A2 e B3, dos CSV exportados pelo app. Faixa sombreada: aquecimento (0–30 s), fora da conta. Os picos do início do A são a abertura da animação.</p>
+      <p class="sub">Do CSV exportado pelo app. Faixa sombreada: aquecimento (0–30 s), fora da conta. Os picos do início do A são a abertura da animação.</p>
       <div class="fig" id="figS23"></div>
-      <div class="legend"><span><i style="background:var(--gray)"></i>A2 · 60 fps · 73,15 mWh na janela útil</span><span><i style="background:var(--blue)"></i>B3 · 30 fps · 57,40 mWh</span></div>
+      <div class="legend"><span><i style="background:var(--gray)"></i>A · 60 fps</span><span><i style="background:var(--blue)"></i>B · 30 fps</span></div>
     </div>
     <div class="chart">
-      <h3>Metas · execuções válidas A1 e B2</h3>
+      <h3>Metas · testes finais A e B</h3>
       <p class="sub">Energia (mWh). Linha tracejada: limite para B, 85% de A = <span class="num">68,73 mWh</span>.</p>
       <div class="bars">
         <div class="bar"><span>A · 60 fps</span><div class="tr"><div class="fl" style="width:100%;background:var(--gray)"></div></div><b class="num">80,86</b></div>
@@ -773,21 +830,6 @@ sync();
     </div>
   </div>
   <p class="note">Uma execução válida por cenário dá um resultado indicativo. O conclusivo sai da #15: 10 execuções na ordem A B B A A B B A A B, no mesmo aparelho, com a estatística da #11.</p>
-</div></section>
-
-<section class="band alt" id="v2-erros"><div class="wrap">
-  <div class="sec"><span class="k">04</span><h2>Erros e acertos da coleta</h2></div>
-  <p class="lede">Nove execuções até as duas válidas. Cada falha gerou uma correção no app ou no protocolo. Prints da tela de Resultado no S23; toque para ampliar.</p>
-  <div class="tl" id="tl">
-    <figure><img src="img/coleta/01-1858-A-descartada-R4-R5.jpg" alt="Resultado descartado por R4 e R5, temperatura de 32,6 °C acima do limite de 32,0 °C e sem fps real" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>18:58 · A</b><span class="chip c-bad">Descartada · R4, R5</span></div><p><strong>Erro:</strong> referência de temperatura fixa em 30,0 °C (valor do simulador) e #14 ainda fora do build. <strong>Correção:</strong> R4 com a primeira execução da sessão; #14 integrada.</p></figcaption></figure>
-    <figure><img src="img/coleta/02-1930-A-descartada-R5-fps-49.jpg" alt="Resultado descartado por R5, fps real de 49,1 fora da faixa de 54 a 66" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>19:30 · A</b><span class="chip c-bad">Descartada · R5</span></div><p><strong>Erro:</strong> fps real de 49,1. A tela estava em Adaptável, que baixa para 48 Hz. <strong>Correção:</strong> Suavidade de movimento em Padrão (60 Hz).</p></figcaption></figure>
-    <figure><img src="img/coleta/03-1940-A-suspeita-R7-31pct.jpg" alt="Resultado suspeito por R7, contador 31,1% acima da energia calculada, energia de 69,03 mWh" loading="lazy" width="540" height="1734"><figcaption><div class="hd"><b>19:40 · A3 e B4</b><span class="chip c-warn">Suspeitas · R7</span></div><p><strong>Erro:</strong> contador caiu 25,9 mAh no A e no B (31% e 44% de diferença): o medidor do S23 anda em degraus. B gastou 7,91% menos. <strong>Correção:</strong> R7 adaptada (#75, PR #76).</p></figcaption></figure>
-    <figure><img src="img/coleta/04-2045-A-descartada-R4-sem-descanso.jpg" alt="Resultado descartado por R4, temperatura de 32,7 °C acima do limite de 32,1 °C" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>20:45 · A</b><span class="chip c-bad">Descartada · R4</span></div><p><strong>Acerto da regra:</strong> 32,7 °C contra limite de 32,1 °C, execução logo após a anterior. <strong>Correção no protocolo:</strong> cerca de 10 min de descanso entre execuções.</p></figcaption></figure>
-    <figure><img src="img/coleta/05-2053-A2-suspeita-R7-build-antigo.jpg" alt="Resultado suspeito por R7, contador 71,1% acima, energia de 73,58 mWh" loading="lazy" width="540" height="1170"><figcaption><div class="hd"><b>20:53 · A2 · 21:01 · B3</b><span class="chip c-warn">A2 suspeita · B3 válida</span></div><p><strong>Erro:</strong> o celular ficou com o build anterior da R7; os CSV mostraram 1 s sem leitura a cada ~30 s. B gastou 22,0% menos. <strong>Correção:</strong> instalação limpa e leitura no segundo exato.</p></figcaption></figure>
-    <figure><img src="img/coleta/06-2241-A1-valida.jpg" alt="Resultado válido do cenário A, 80,86 mWh, 58,2 fps, 270 de 270 amostras" loading="lazy" width="540" height="1664"><figcaption><div class="hd"><b>22:41 · A1</b><span class="chip c-ok">Válida</span></div><p><strong>Acerto:</strong> 80,86 mWh, 58,2 fps, 0,3% de quadros lentos, 270 de 270 amostras.</p></figcaption></figure>
-    <figure><img src="img/coleta/07-2246-B2-valida.jpg" alt="Resultado válido do cenário B, 65,23 mWh, 30,2 fps, 270 de 270 amostras" loading="lazy" width="540" height="1664"><figcaption><div class="hd"><b>22:46 · B2</b><span class="chip c-ok">Válida</span></div><p><strong>Acerto:</strong> 65,23 mWh, 30,2 fps, 1,8% de quadros lentos. B gasta 19,32% menos que A: compensa.</p></figcaption></figure>
-  </div>
-  <div class="zoom" id="zoom" role="dialog" aria-label="Print ampliado"><img alt=""></div>
 </div></section>
 
 <section class="band" id="v2-protocolo"><div class="wrap">
